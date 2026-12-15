@@ -33,7 +33,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Python 3.12 via **uv** (`uv sync`, `uv add <pkg>`, `uv run ...`). Add dependencies in the phase that first needs them. uv was installed with winget; if `uv` isn't found (the shell started before PATH was updated), prepend `C:\Users\shaol\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe` to PATH. `python` on PATH is the Microsoft Store alias: always use `uv run python`.
 - Hardware: Intel Core Ultra 7 155H, 16 GB RAM, NVIDIA RTX 4050 Laptop GPU with **6 GB VRAM**. Keep the GPU for Ollama; run sentence-transformers on CPU unless measured otherwise.
 - Ollama models: `qwen3:8b` (generator; pass `think: false`) and `granite4.1:8b` (judge; a different model family, to reduce self-preference bias). Both 8B models only partly fit in 6 GB VRAM. Measured with `scripts/smoke_test_llm.py`: 60–70% on GPU, 10–15 output tok/s, ~700–900 prompt tok/s at a 4k–8k context. The two can't share the GPU, so evaluation runs all generation first, then all judging.
-- Ollama's default context window is small: set `num_ctx` explicitly or long RAG prompts get silently truncated.
+- Ollama's `/v1` endpoint ignores `num_ctx` and loads models with 4096 tokens here, then cuts longer prompts with no error. So the generator is `qwen3-8b-rag` = qwen3:8b + `num_ctx 8192`, built from `ollama/qwen3-8b-rag.Modelfile`. The judge needs the same treatment in Phase 4. `llm.py` raises `PromptTruncated` if it happens anyway. Thinking is turned off with `reasoning_effort: "none"`.
 - Docker is not installed yet (needed in Phase 7).
 
 ## Repo layout
@@ -47,10 +47,22 @@ This is an interview portfolio project. The owner must be able to explain every 
 - The OSHA booklets share near-identical boilerplate (help, VPP, consultation): such questions have several correct source pages. Avoid them in the evaluation set or list every valid page.
 - Known limits: the OSHA 3138 flowchart (PDF p.7) loses its arrows; GS20 warnings CE1–CE3 (p. 6–8) are in reading order, not grouped as records; multi-line formulas (CLICK p. 3–32) come out flattened; text inside images is not read.
 
+## Baseline RAG facts later phases rely on
+- Build: `uv run python -m rag.embed` (re-run after every `rag.chunk`; a stale index refuses to load). Ask: `uv run python -m rag.generate ["question"]`. Answers are logged to `data/cache/asked.jsonl`.
+- Baseline config: 256/32 chunks, bge-small, FAISS exact cosine search, top 5, `MIN_SCORE` 0.60, temperature 0.
+- The model cites source numbers; each source is one page of one chunk, and code maps numbers to pages.
+- Refusal reasons: `low_score`, `not_in_sources`, `uncited`. `MIN_SCORE` only stops clearly off-topic questions: near misses score as high as answerable ones.
+- Temperature 0 is not fully repeatable: the same prompt gave identical answers within a session but different wording in another one. Save every evaluated answer, and don't read meaning into tiny score differences.
+- Don't tune prompt or retrieval before the Phase 4 harness exists. Known failures, all with valid citations (good candidates for the Phase 3 set):
+  - retrieval: "What does ocA mean?" is answered wrongly; the chunk that defines it ranks 16th, below the tail of the same table record.
+  - retrieval + generation: "steps of a job hazard analysis" gives 10 made-up steps; the manual has 5, and the chunk with steps 2–3 ranks 10th.
+  - generation: the attendant's duties (confined spaces) come back as 7 of 9, and the tagout question misses the "added safety measure", although both were in the sources.
+  - lost condition: the GS20 "factory reset" answer is really the forgotten-password procedure.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
-- [ ] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
+- [x] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
 - [ ] 3. Evaluation set: draft 60–100 questions (incl. unanswerable) + 10–15 deviation cases → owner reviews/edits, marks own ones
 - [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
 - [ ] 5. Ablations: chunk size (≥3), embedding model (2), dense/BM25/hybrid, ± reranker, top-k, Ollama vs Groq; pick best config

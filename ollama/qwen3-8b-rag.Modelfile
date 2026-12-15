@@ -1,0 +1,10 @@
+# qwen3:8b with an 8k context window. Shares the weights of qwen3:8b, so it uses no extra disk.
+#
+#   ollama create qwen3-8b-rag -f ollama/qwen3-8b-rag.Modelfile
+#
+# Why this exists: Ollama's OpenAI-compatible endpoint (/v1) ignores num_ctx in the request and
+# loads models with 4096 tokens here. A longer prompt is cut silently (HTTP 200, no warning), which
+# in a RAG system means the model never sees some of the sources. The only place to set it without
+# leaving the OpenAI API is the model itself.
+FROM qwen3:8b
+PARAMETER num_ctx 8192

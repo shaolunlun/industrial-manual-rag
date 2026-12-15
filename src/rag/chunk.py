@@ -148,6 +148,10 @@ def chunk_document(
     chunks: list[Chunk] = []
 
     def emit(units: list[Unit], n_overlap: int) -> None:
+        # A few headings or table headers on their own answer nothing, yet they match every
+        # question about their table and crowd real chunks out of the top k.
+        if all(u.leads for u in units[n_overlap:]) and sum(u.tokens for u in units) <= budget / 2:
+            return
         text, spans = _join(units)
         sections: Counter = Counter()  # label the chunk with the section most of it comes from
         for u in units[n_overlap:]:

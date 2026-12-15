@@ -12,6 +12,9 @@ dependencies = [
     "pymupdf>=2.2",
     "tokenizers>=0.23.3",
     "huggingface-hub>=2.7.0",
+    "openai>=3.69.1",
+    "sentence-transformers>=6.3.0",
+    "faiss-cpu>=1.16.1",
 ]
 
 [dependency-groups]

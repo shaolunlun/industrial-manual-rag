@@ -62,3 +62,10 @@ def test_split_table_record_repeats_its_key():
 def test_overlap_must_be_smaller_than_size():
     with pytest.raises(ValueError):
         chunk(doc(STEPS), size=10, overlap=10)
+
+
+def test_headings_alone_do_not_become_a_chunk():
+    header = Block("table_header", "Code | Meaning | Fix")  # 5 words
+    record = Block("table", " ".join(f"w{i}" for i in range(18)), key="w0")  # fits only alone
+    chunks = chunk(doc([record, header, record]), size=20)
+    assert [c.text for c in chunks] == [record.text, record.text]
