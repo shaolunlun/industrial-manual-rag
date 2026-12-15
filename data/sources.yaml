@@ -103,7 +103,7 @@ sources:
   - id: gs20_ch3
     title: "DURApulse GS20(X) AC Drive User Manual, Chapter 3: Keypad Operation and Quickstart"
     publisher: AutomationDirect
-    doc_number: GS20_UMW 1st Ed. Rev. E
+    doc_number: GS20_UMW 1st Ed. Rev. F
     year: null
     url: https://cdn.automationdirect.com/static/manuals/gs20m/ch3.pdf
     landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html
@@ -113,7 +113,7 @@ sources:
   - id: gs20_ch6
     title: "DURApulse GS20(X) AC Drive User Manual, Chapter 6: Maintenance and Troubleshooting"
     publisher: AutomationDirect
-    doc_number: GS20_UMW 1st Ed. Rev. E
+    doc_number: GS20_UMW 1st Ed. Rev. F
     year: null
     url: https://cdn.automationdirect.com/static/manuals/gs20m/ch6.pdf
     landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html
@@ -123,7 +123,7 @@ sources:
   - id: gs20_appxe
     title: "DURApulse GS20(X) AC Drive User Manual, Appendix E: Safe Torque Off Function"
     publisher: AutomationDirect
-    doc_number: GS20_UMW 1st Ed. Rev. E
+    doc_number: GS20_UMW 1st Ed. Rev. F
     year: null
     url: https://cdn.automationdirect.com/static/manuals/gs20m/appxe.pdf
     landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html

@@ -39,9 +39,17 @@ This is an interview portfolio project. The owner must be able to explain every 
 ## Repo layout
 `data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate) · `api/main.py` · `app/streamlit_app.py` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
 
+## Ingestion facts later phases rely on
+- Run: `uv run python -m rag.ingest` → `uv run python -m rag.chunk` → `uv run python scripts/check_ingestion.py`. Look at chunks with `scripts/show_chunks.py "phrase" --doc <id>`.
+- `page` = 1-based PDF page (the id used for evaluation and `#page=N` links); `label` = the number printed on the page (shown to people). They differ in the OSHA booklets.
+- Chunks may cross pages; `Chunk.spans` says which characters come from which page, so citations stay page-exact.
+- Chunk sizes count tokens incl. [CLS]/[SEP]. bge-small truncates at 512 and MiniLM at 256, so MiniLM can't be compared fairly on 512-token chunks.
+- The OSHA booklets share near-identical boilerplate (help, VPP, consultation): such questions have several correct source pages. Avoid them in the evaluation set or list every valid page.
+- Known limits: the OSHA 3138 flowchart (PDF p.7) loses its arrows; GS20 warnings CE1–CE3 (p. 6–8) are in reading order, not grouped as records; text inside images is not read.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
-- [ ] 1. Ingestion: parse PDFs with page numbers, clean text, show sample chunks at different chunk sizes
+- [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 20 tests
 - [ ] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
 - [ ] 3. Evaluation set: draft 60–100 questions (incl. unanswerable) + 10–15 deviation cases → owner reviews/edits, marks own ones
 - [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
