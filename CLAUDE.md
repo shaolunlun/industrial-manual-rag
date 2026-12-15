@@ -45,11 +45,11 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Chunks may cross pages; `Chunk.spans` says which characters come from which page, so citations stay page-exact.
 - Chunk sizes count tokens incl. [CLS]/[SEP]. bge-small truncates at 512 and MiniLM at 256, so MiniLM can't be compared fairly on 512-token chunks.
 - The OSHA booklets share near-identical boilerplate (help, VPP, consultation): such questions have several correct source pages. Avoid them in the evaluation set or list every valid page.
-- Known limits: the OSHA 3138 flowchart (PDF p.7) loses its arrows; GS20 warnings CE1–CE3 (p. 6–8) are in reading order, not grouped as records; text inside images is not read.
+- Known limits: the OSHA 3138 flowchart (PDF p.7) loses its arrows; GS20 warnings CE1–CE3 (p. 6–8) are in reading order, not grouped as records; multi-line formulas (CLICK p. 3–32) come out flattened; text inside images is not read.
 
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
-- [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 20 tests
+- [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
 - [ ] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
 - [ ] 3. Evaluation set: draft 60–100 questions (incl. unanswerable) + 10–15 deviation cases → owner reviews/edits, marks own ones
 - [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query

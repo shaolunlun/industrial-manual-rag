@@ -370,8 +370,10 @@ def build_blocks(
         bullet_pending = False
         for i, ln in enumerate(group):
             text = ln.text
-            # OSHA 3138 draws its bullets with a symbol font that extracts as a lone "I".
-            if text in {"I", "•", "☑"}:
+            # OSHA 3138 draws its bullets with a symbol font that extracts as a lone "I". Only
+            # before a phrase, though: in CLICK's "I = V / R" the I is the current.
+            before_phrase = i + 1 < len(group) and len(group[i + 1].text.split()) >= 2
+            if text in {"•", "☑"} or (text == "I" and before_phrase):
                 bullet_pending = True
                 continue
             if bullet_pending:

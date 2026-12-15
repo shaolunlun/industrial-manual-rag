@@ -82,6 +82,11 @@ def test_symbol_font_bullet_becomes_a_bullet():
     assert blocks[0].text == "• Isolating the space;"
 
 
+def test_current_symbol_in_a_formula_is_not_a_bullet():
+    blocks, _ = build_blocks([line("I"), line("="), line("V")], 10, Counter())
+    assert blocks[0].text == "I = V"
+
+
 def test_table_records_group_merged_rows():
     rows = [
         ["Error Codes", None, None],
