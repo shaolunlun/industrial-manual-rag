@@ -1,0 +1,4 @@
+# Store text files with LF line endings in the repo (Docker/Linux tools break on CRLF).
+* text=auto eol=lf
+*.pdf binary
+*.png binary

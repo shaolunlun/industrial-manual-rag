@@ -1,0 +1,39 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+!.env.example
+
+# --- Data we must not redistribute ---
+# downloaded PDFs (fetched by scripts/download_corpus.py)
+data/raw/
+# parsed text / chunks derived from the PDFs
+data/processed/
+# vector store (Chroma/FAISS) built from the PDFs
+data/index/
+# cached LLM responses + Groq daily request counter
+data/cache/
+
+# --- Personal study notes ---
+notes/
+
+# --- Python / tooling ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# --- Local Claude Code settings (shared agents in .claude/agents/ ARE committed) ---
+.claude/settings.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

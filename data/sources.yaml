@@ -1,0 +1,131 @@
+# Corpus for the industrial-manual RAG assistant.
+# The PDFs themselves are NEVER committed: scripts/download_corpus.py fetches them into data/raw/ (gitignored)
+# and records sha256 / size / page count in data/sources.lock.json so anyone can check they have the same versions.
+#
+# Licence summary
+# - US OSHA publications are works of the US federal government and are in the public domain in the US
+#   (17 U.S.C. 105). The OSHA pages themselves show no licence notice; some booklets credit third-party photos.
+# - AutomationDirect manuals are copyrighted ("Copyright 1999- AutomationDirect.com. ALL RIGHTS RESERVED.") and free to
+#   download without login. They are used locally for personal, non-commercial research only and are not
+#   redistributed; only short cited passages appear in answers and evaluation data.
+
+sources:
+  - id: osha3120
+    title: "Control of Hazardous Energy (Lockout/Tagout)"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3120
+    year: 2002
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3120.pdf
+    landing_page: https://www.osha.gov/publications/bytype/booklets
+    filename: osha3120_lockout_tagout.pdf
+    licence: Public domain (US federal government work)
+
+  - id: osha3170
+    title: "Safeguarding Equipment and Protecting Employees from Amputations"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3170
+    year: 2007
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf
+    landing_page: https://www.osha.gov/publications/all
+    filename: osha3170_amputations.pdf
+    licence: Public domain (US federal government work)
+
+  - id: osha3071
+    title: "Job Hazard Analysis"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3071
+    year: 2002
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3071.pdf
+    landing_page: https://www.osha.gov/publications/all
+    filename: osha3071_job_hazard_analysis.pdf
+    licence: Public domain (US federal government work)
+
+  - id: osha3138
+    title: "Confined Spaces (Permit-Required Confined Spaces)"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3138
+    year: 2004
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3138.pdf
+    landing_page: https://www.osha.gov/publications/all
+    filename: osha3138_confined_spaces.pdf
+    licence: Public domain (US federal government work)
+
+  - id: osha3075
+    title: "Controlling Electrical Hazards"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3075
+    year: 2002
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3075.pdf
+    landing_page: https://www.osha.gov/publications/bytype/booklets
+    filename: osha3075_electrical_hazards.pdf
+    licence: Public domain (US federal government work)
+
+  - id: osha3964
+    title: "TWI Bulletin No. 10: The Control of Hazardous Energy (Lockout/Tagout)"
+    publisher: US Occupational Safety and Health Administration (OSHA)
+    doc_number: OSHA 3964
+    year: 2018
+    url: https://www.osha.gov/sites/default/files/publications/OSHA3964.pdf
+    landing_page: https://www.osha.gov/publications/all
+    filename: osha3964_twi_lockout_tagout.pdf
+    licence: Public domain (US federal government work)
+
+  - id: click_ch3
+    title: "CLICK PLC Hardware User Manual (C0-USER-M), Chapter 3: Installation and Wiring"
+    publisher: AutomationDirect
+    doc_number: C0-USER-M 6th Ed. Rev. Q
+    year: 2026
+    url: https://cdn.automationdirect.com/static/manuals/c0userm/ch3.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/c0userm/c0userm.html
+    filename: click_plc_ch3_installation_wiring.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed
+
+  - id: click_ch5
+    title: "CLICK PLC Hardware User Manual (C0-USER-M), Chapter 5: Maintenance"
+    publisher: AutomationDirect
+    doc_number: C0-USER-M 6th Ed. Rev. Q
+    year: 2026
+    url: https://cdn.automationdirect.com/static/manuals/c0userm/ch5.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/c0userm/c0userm.html
+    filename: click_plc_ch5_maintenance.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed
+
+  - id: click_ch6
+    title: "CLICK PLC Hardware User Manual (C0-USER-M), Chapter 6: Troubleshooting"
+    publisher: AutomationDirect
+    doc_number: C0-USER-M 6th Ed. Rev. Q
+    year: 2026
+    url: https://cdn.automationdirect.com/static/manuals/c0userm/ch6.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/c0userm/c0userm.html
+    filename: click_plc_ch6_troubleshooting.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed
+
+  - id: gs20_ch3
+    title: "DURApulse GS20(X) AC Drive User Manual, Chapter 3: Keypad Operation and Quickstart"
+    publisher: AutomationDirect
+    doc_number: GS20_UMW 1st Ed. Rev. E
+    year: null
+    url: https://cdn.automationdirect.com/static/manuals/gs20m/ch3.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html
+    filename: gs20_ch3_keypad_quickstart.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed
+
+  - id: gs20_ch6
+    title: "DURApulse GS20(X) AC Drive User Manual, Chapter 6: Maintenance and Troubleshooting"
+    publisher: AutomationDirect
+    doc_number: GS20_UMW 1st Ed. Rev. E
+    year: null
+    url: https://cdn.automationdirect.com/static/manuals/gs20m/ch6.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html
+    filename: gs20_ch6_maintenance_troubleshooting.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed
+
+  - id: gs20_appxe
+    title: "DURApulse GS20(X) AC Drive User Manual, Appendix E: Safe Torque Off Function"
+    publisher: AutomationDirect
+    doc_number: GS20_UMW 1st Ed. Rev. E
+    year: null
+    url: https://cdn.automationdirect.com/static/manuals/gs20m/appxe.pdf
+    landing_page: https://cdn.automationdirect.com/static/manuals/gs20m/gs20m.html
+    filename: gs20_appxe_safe_torque_off.pdf
+    licence: Copyright AutomationDirect, all rights reserved; free download; local use only, not redistributed

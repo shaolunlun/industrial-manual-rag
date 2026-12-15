@@ -1,0 +1,51 @@
+# Industrial Manual RAG: guide for Claude Code sessions
+
+A RAG assistant over public industrial safety procedures and equipment manuals:
+1. answers questions with **document + page citations**, and refuses when the corpus doesn't contain the answer;
+2. a LangGraph agent tool flags **reordered / merged / skipped** steps in a described procedure, compared with the documented one;
+3. an **evaluation suite** (the owner's top priority).
+
+This is an interview portfolio project. The owner must be able to explain every design decision, so explain choices, alternatives and trade-offs as you go. The full original brief is in `notes/PROJECT_BRIEF.md` (local only, gitignored). Read it at the start of a new phase.
+
+## Working agreement
+- Work **one phase at a time** (phase list below). At the end of each phase:
+  1. make the git commit for the phase;
+  2. invoke the `phase-logger` subagent with a self-contained brief (what was done, decisions and alternatives, every problem hit including fixes and owner-requested changes, key numbers). It cannot see the chat;
+  3. show a 3-line summary of the notes and the file path, then **stop and wait for "next"**.
+- If something is ambiguous, ask; don't guess.
+- **Real numbers only.** Never write placeholders that look like results.
+- Core RAG (parse → chunk → embed → retrieve → generate) stays **plain Python**. LangGraph is only for the agent layer.
+
+## Zero-spend rules
+- No paid endpoints and nothing that needs a credit card.
+- LLM access goes through an OpenAI-compatible client configured from `.env` (base URL, model, key), so switching provider means changing config, not code. See `.env.example`.
+- Default LLM: local Ollama. Groq free tier is only for small comparison runs: cache every response, retry with backoff on 429, keep a daily request counter that stops before the free limit, and **ask the owner before any run of more than ~100 Groq calls**.
+- **Never print, log or commit `GROQ_API_KEY`** or any part of `.env`. To check it, run `uv run python scripts/check_env.py`, which reports presence, length and prefix only.
+- Embeddings and reranking run locally (sentence-transformers).
+
+## Data rules
+- Public documents only. Corpus: `data/sources.yaml`. Downloads go to `data/raw/` (gitignored) via `uv run python scripts/download_corpus.py`, which verifies against `data/sources.lock.json` (sha256, pages). **Never commit PDFs.**
+- AutomationDirect manuals are copyrighted (free download): local use only, never redistributed.
+- Gitignored: `.env`, `data/raw/`, `data/processed/`, `data/index/`, `data/cache/`, `notes/`, `.venv/`.
+
+## Environment
+- Windows 11, PowerShell. Project lives at `C:\Users\shaol\dev\industrial-rag`. It was moved out of OneDrive to avoid sync locks and uploading `.env`.
+- Python 3.12 via **uv** (`uv sync`, `uv add <pkg>`, `uv run ...`). Add dependencies in the phase that first needs them.
+- Hardware: Intel Core Ultra 7 155H, 16 GB RAM, NVIDIA RTX 4050 Laptop GPU with **6 GB VRAM**. Keep the GPU for Ollama; run sentence-transformers on CPU unless measured otherwise.
+- Ollama models: `qwen3:8b` (generator; pass `think: false`) and `granite4.1:8b` (judge; a different model family, to reduce self-preference bias). Both 8B models only partly fit in 6 GB VRAM. Measured with `scripts/smoke_test_llm.py`: 60–70% on GPU, 10–15 output tok/s, ~700–900 prompt tok/s at a 4k–8k context. The two can't share the GPU, so evaluation runs all generation first, then all judging.
+- Ollama's default context window is small: set `num_ctx` explicitly or long RAG prompts get silently truncated.
+- Docker is not installed yet (needed in Phase 7).
+
+## Repo layout
+`data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate) · `api/main.py` · `app/streamlit_app.py` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
+
+## Phases and status
+- [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
+- [ ] 1. Ingestion: parse PDFs with page numbers, clean text, show sample chunks at different chunk sizes
+- [ ] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
+- [ ] 3. Evaluation set: draft 60–100 questions (incl. unanswerable) + 10–15 deviation cases → owner reviews/edits, marks own ones
+- [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
+- [ ] 5. Ablations: chunk size (≥3), embedding model (2), dense/BM25/hybrid, ± reranker, top-k, Ollama vs Groq; pick best config
+- [ ] 6. Deviation agent in LangGraph (tools: retrieve procedure, align steps, classify deviations) + its evaluation
+- [ ] 7. FastAPI (/ask, /check_procedure), Docker, Streamlit UI
+- [ ] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`

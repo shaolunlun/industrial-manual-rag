@@ -1,0 +1,98 @@
+{
+  "osha3120": {
+    "filename": "osha3120_lockout_tagout.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3120.pdf",
+    "sha256": "3ea7380fa10860417ed30720eaf8beb7a85d106e3dafb97b880001df6552767b",
+    "bytes": 492525,
+    "pages": 45,
+    "downloaded_at": "2026-12-15"
+  },
+  "osha3170": {
+    "filename": "osha3170_amputations.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf",
+    "sha256": "fab230fb8ab519771715af0cac111dc8f446c350b80800da20483823d431dcb7",
+    "bytes": 591876,
+    "pages": 60,
+    "downloaded_at": "2026-12-15"
+  },
+  "osha3071": {
+    "filename": "osha3071_job_hazard_analysis.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3071.pdf",
+    "sha256": "36a87091b6b212b6ff84789e411d76543073fef0673d2c903ca1a099a62a430f",
+    "bytes": 492885,
+    "pages": 51,
+    "downloaded_at": "2026-12-15"
+  },
+  "osha3138": {
+    "filename": "osha3138_confined_spaces.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3138.pdf",
+    "sha256": "20bdcbea190b97fe336895d94c7ee50faa1eb5fbef7b7d4f0c2288066d1076d0",
+    "bytes": 681228,
+    "pages": 23,
+    "downloaded_at": "2026-12-15"
+  },
+  "osha3075": {
+    "filename": "osha3075_electrical_hazards.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3075.pdf",
+    "sha256": "e32343de21329cd840b9c1a620a2c4cecf173b3357039a21c773e06cebb8bdb9",
+    "bytes": 388323,
+    "pages": 71,
+    "downloaded_at": "2026-12-15"
+  },
+  "osha3964": {
+    "filename": "osha3964_twi_lockout_tagout.pdf",
+    "url": "https://www.osha.gov/sites/default/files/publications/OSHA3964.pdf",
+    "sha256": "8586c15917032887f0ea4ab8cdf7cea3690b2470d200e69f8cad4b9836f17a39",
+    "bytes": 222689,
+    "pages": 4,
+    "downloaded_at": "2026-12-15"
+  },
+  "click_ch3": {
+    "filename": "click_plc_ch3_installation_wiring.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/c0userm/ch3.pdf",
+    "sha256": "82e374d7253644771a0f40b2845b6d4935fd1f22fb81b1537669ee64e57e6313",
+    "bytes": 5680128,
+    "pages": 47,
+    "downloaded_at": "2026-12-15"
+  },
+  "click_ch5": {
+    "filename": "click_plc_ch5_maintenance.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/c0userm/ch5.pdf",
+    "sha256": "e211fc2870720689c5b8d2992a591a383166688a071cc91c995529415901ea72",
+    "bytes": 198449,
+    "pages": 3,
+    "downloaded_at": "2026-12-15"
+  },
+  "click_ch6": {
+    "filename": "click_plc_ch6_troubleshooting.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/c0userm/ch6.pdf",
+    "sha256": "4b6a98c6a165b517e6a6e6b96762b603af1824d8bf8143ec5e4bc21964aeb4e2",
+    "bytes": 522212,
+    "pages": 15,
+    "downloaded_at": "2026-12-15"
+  },
+  "gs20_ch3": {
+    "filename": "gs20_ch3_keypad_quickstart.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/gs20m/ch3.pdf",
+    "sha256": "0935b08545f0d468a26d0d2d031db82f307ff189bd1854c0b6ddfec62fa22f04",
+    "bytes": 1661664,
+    "pages": 10,
+    "downloaded_at": "2026-12-15"
+  },
+  "gs20_ch6": {
+    "filename": "gs20_ch6_maintenance_troubleshooting.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/gs20m/ch6.pdf",
+    "sha256": "f564bf0dacc1f06ac5dd6b39d53b689f643d0f1d71eb8d7abb5a1d73774367b1",
+    "bytes": 2676547,
+    "pages": 56,
+    "downloaded_at": "2026-12-15"
+  },
+  "gs20_appxe": {
+    "filename": "gs20_appxe_safe_torque_off.pdf",
+    "url": "https://cdn.automationdirect.com/static/manuals/gs20m/appxe.pdf",
+    "sha256": "350b1b9ea316935206c3fed297ef94fb17fc99334cd3b384333c8a06eb4970b0",
+    "bytes": 895419,
+    "pages": 12,
+    "downloaded_at": "2026-12-15"
+  }
+}
