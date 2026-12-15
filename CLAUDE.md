@@ -30,7 +30,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Environment
 - Windows 11, PowerShell. Project lives at `C:\Users\shaol\dev\industrial-rag`. It was moved out of OneDrive to avoid sync locks and uploading `.env`.
-- Python 3.12 via **uv** (`uv sync`, `uv add <pkg>`, `uv run ...`). Add dependencies in the phase that first needs them.
+- Python 3.12 via **uv** (`uv sync`, `uv add <pkg>`, `uv run ...`). Add dependencies in the phase that first needs them. uv was installed with winget; if `uv` isn't found (the shell started before PATH was updated), prepend `C:\Users\shaol\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe` to PATH. `python` on PATH is the Microsoft Store alias: always use `uv run python`.
 - Hardware: Intel Core Ultra 7 155H, 16 GB RAM, NVIDIA RTX 4050 Laptop GPU with **6 GB VRAM**. Keep the GPU for Ollama; run sentence-transformers on CPU unless measured otherwise.
 - Ollama models: `qwen3:8b` (generator; pass `think: false`) and `granite4.1:8b` (judge; a different model family, to reduce self-preference bias). Both 8B models only partly fit in 6 GB VRAM. Measured with `scripts/smoke_test_llm.py`: 60–70% on GPU, 10–15 output tok/s, ~700–900 prompt tok/s at a 4k–8k context. The two can't share the GPU, so evaluation runs all generation first, then all judging.
 - Ollama's default context window is small: set `num_ctx` explicitly or long RAG prompts get silently truncated.
