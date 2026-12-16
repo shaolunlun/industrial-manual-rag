@@ -59,11 +59,19 @@ This is an interview portfolio project. The owner must be able to explain every 
   - generation: the attendant's duties (confined spaces) come back as 7 of 9, and the tagout question misses the "added safety measure", although both were in the sources.
   - lost condition: the GS20 "factory reset" answer is really the forgotten-password procedure.
 
+## Evaluation set (Phase 3)
+- Format and deviation definitions: `data/eval/README.md`. Review app: `uv run streamlit run scripts/review_eval.py`. Validate after every edit: `uv run python scripts/check_eval_set.py`.
+- Only entries with `status: approved` count. `author` and `edited` record what the owner wrote or changed: report those numbers honestly, never mark a drafted question as the owner's.
+- Evidence with the same `part` = alternative pages; different parts = all needed.
+- The owner's 10 questions (q083–q092) keep their wording, typos included; their answers were drafted by Claude (`answer_author`). Report them separately too: they are vaguer than the drafted ones, which share words with the manuals.
+- Decide in Phase 4, before any ablation: split into dev (choose configs) and test (final numbers), stratified by type, so the best config isn't picked and reported on the same questions.
+- The untouched LLM draft is in `notes/phase-03-draft/` (local only), to show what the review changed.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
 - [x] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
-- [ ] 3. Evaluation set: draft 60–100 questions (incl. unanswerable) + 10–15 deviation cases → owner reviews/edits, marks own ones
+- [x] 3. Evaluation set: 90 approved questions (75 answerable, 15 unanswerable; 10 written by the owner) + 15 deviation cases
 - [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
 - [ ] 5. Ablations: chunk size (≥3), embedding model (2), dense/BM25/hybrid, ± reranker, top-k, Ollama vs Groq; pick best config
 - [ ] 6. Deviation agent in LangGraph (tools: retrieve procedure, align steps, classify deviations) + its evaluation
