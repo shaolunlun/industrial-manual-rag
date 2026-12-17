@@ -37,7 +37,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Docker is not installed yet (needed in Phase 7).
 
 ## Repo layout
-`data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate) · `api/main.py` · `app/streamlit_app.py` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
+`data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate, judge, compare, deviation) · `api/main.py` · `app/streamlit_app.py` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
 
 ## Ingestion facts later phases rely on
 - Run: `uv run python -m rag.ingest` → `uv run python -m rag.chunk` → `uv run python scripts/check_ingestion.py`. Look at chunks with `scripts/show_chunks.py "phrase" --doc <id>`.
@@ -64,7 +64,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Only entries with `status: approved` count. `author` and `edited` record what the owner wrote or changed: report those numbers honestly, never mark a drafted question as the owner's.
 - Evidence with the same `part` = alternative pages; different parts = all needed.
 - The owner's 10 questions (q083–q092) keep their wording, typos included; their answers were drafted by Claude (`answer_author`). Report them separately too: they are vaguer than the drafted ones, which share words with the manuals.
-- `data/eval/splits.json`: dev (44) for choosing configs, test (46) for final numbers, stratified by type and author. **Never run, read or tune on test**, except once for the baseline and once for the chosen config, both at the end of Phase 5 (`--split test --final`). Questions tried in Phase 2 were forced into dev.
+- `data/eval/splits.json`: dev (44) for choosing configs, test (46) for final numbers, stratified by type and author. Both allowed test runs were made at the end of Phase 5: **never run or tune on test again**. Questions tried in Phase 2 were forced into dev.
 - The untouched LLM draft is in `notes/phase-03-draft/` (local only), to show what the review changed.
 
 ## Evaluation harness (Phase 4)
@@ -80,13 +80,27 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Use `python -u` for long runs. A full dev run takes about 1 hour on this laptop (10 min generating; ~250 judge calls at ~11 s each, estimated); closing the lid pauses it.
 - Deviation baseline (one naive prompt, `uv run python -m rag.deviation`): precision 0.189, recall 0.438, false alarms on 3 of 3 clean cases. Phase 6: add a stronger prompt as a second baseline, and decide first how to avoid tuning on all 15 cases.
 
+## Ablations (Phase 5)
+- Results: `experiments/results/table.md`, rebuilt with `uv run python -m rag.compare table`. Search only: `rag.compare search --show`. Two configs question by question: `rag.compare answers A B [--split test]`.
+- **The test split has been used (2026-12-17, code `8d1ff0d`): one run for the baseline, one for the chosen config. Don't run it again, and don't change anything because of individual test questions.**
+- Search on dev (30 setups, 37 questions): all within a few questions of each other. 128-token chunks are worst; 256 and 512 are equal at equal text; bge-base is no better than bge-small; the reranker helps a little on average and costs 1.2-2.6 s on CPU. Best: hybrid-small-512.
+- Chosen on dev by the rule fixed beforehand (a more complex setup needs at least 4 more correct answers): `dense-small-512-k5`, 27/37 against 20/37, p = 0.09.
+- **On test the gain disappeared: 22/38 against 24/38 for the baseline (4 won, 6 lost, p = 0.75)**, with 4 wrong refusals against 1 and 62% higher cost. Never quote the dev gain without this.
+- Best search is not best answers: hybrid-512-k5 found the most evidence (35/37) but gave 25 correct answers. The second prompt (`prompt: careful`) showed no benefit and is not used.
+- Groq (dev only, same search and prompt): gpt-oss-20b 28/37, gpt-oss-120b 27/37, local 27/37: no measurable difference in correctness, about 10 times faster. 86 requests used.
+- The consistency check of the judge often sees contradictions that aren't there (q044, q054). Report the count with all key points present next to "correct".
+- The owner's own questions do badly in every setup (test: 1/5 baseline, 0/5 chosen). They are short and vague; so are real questions.
+- Repeating the baseline gave word-for-word the same 44 answers. Latency did change (p50 12.6 s, then 6.4 s), so only compare latencies of runs made right after each other.
+- gpt-oss cites as 【3】; `generate.py` rewrites that to [3].
+- Hosted calls (`llm.py`): replies cached in `data/cache/hosted/`, counted in `data/cache/hosted_requests.json`, stopped at 90 a day. Groq's free limit: 100 requests a day and 8,000 tokens a minute per model.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
 - [x] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
 - [x] 3. Evaluation set: 90 approved questions (75 answerable, 15 unanswerable; 10 written by the owner) + 15 deviation cases
 - [x] 4. Evaluation harness + baseline (dev split; test still untouched): hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
-- [ ] 5. Ablations: chunk size (≥3), embedding model (2), dense/BM25/hybrid, ± reranker, top-k, Ollama vs Groq; pick best config
+- [x] 5. Ablations: 30 search setups, 4 judged local configs, 2 Groq models, final test run. The best dev config did not beat the baseline on test
 - [ ] 6. Deviation agent in LangGraph (tools: retrieve procedure, align steps, classify deviations) + its evaluation
 - [ ] 7. FastAPI (/ask, /check_procedure), Docker, Streamlit UI
 - [ ] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`

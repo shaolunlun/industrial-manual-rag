@@ -1,0 +1,571 @@
+{
+ "questions": {
+  "answerable": 38,
+  "unanswerable": 8
+ },
+ "retrieval": {
+  "hit@1": {
+   "value": 0.474,
+   "n": 38,
+   "ci95": [
+    0.325,
+    0.627
+   ]
+  },
+  "all@1": {
+   "value": 0.421,
+   "n": 38,
+   "ci95": [
+    0.279,
+    0.578
+   ]
+  },
+  "page@1": {
+   "value": 0.632,
+   "n": 38,
+   "ci95": [
+    0.473,
+    0.766
+   ]
+  },
+  "hit@3": {
+   "value": 0.605,
+   "n": 38,
+   "ci95": [
+    0.447,
+    0.744
+   ]
+  },
+  "all@3": {
+   "value": 0.579,
+   "n": 38,
+   "ci95": [
+    0.422,
+    0.721
+   ]
+  },
+  "page@3": {
+   "value": 0.763,
+   "n": 38,
+   "ci95": [
+    0.608,
+    0.87
+   ]
+  },
+  "hit@5": {
+   "value": 0.763,
+   "n": 38,
+   "ci95": [
+    0.608,
+    0.87
+   ]
+  },
+  "all@5": {
+   "value": 0.737,
+   "n": 38,
+   "ci95": [
+    0.58,
+    0.85
+   ]
+  },
+  "page@5": {
+   "value": 0.868,
+   "n": 38,
+   "ci95": [
+    0.727,
+    0.942
+   ]
+  },
+  "hit@10": {
+   "value": 0.895,
+   "n": 38,
+   "ci95": [
+    0.759,
+    0.958
+   ]
+  },
+  "all@10": {
+   "value": 0.868,
+   "n": 38,
+   "ci95": [
+    0.727,
+    0.942
+   ]
+  },
+  "page@10": {
+   "value": 0.921,
+   "n": 38,
+   "ci95": [
+    0.792,
+    0.973
+   ]
+  },
+  "mrr@10": 0.588
+ },
+ "generation": {
+  "correct": {
+   "value": 0.579,
+   "n": 38,
+   "ci95": [
+    0.422,
+    0.721
+   ]
+  },
+  "completeness": 0.72,
+  "consistent": {
+   "value": 0.882,
+   "n": 34,
+   "ci95": [
+    0.734,
+    0.953
+   ]
+  },
+  "faithful_claims": {
+   "value": 0.977,
+   "n": 133,
+   "ci95": [
+    0.936,
+    0.992
+   ]
+  },
+  "fully_faithful_answers": {
+   "value": 0.912,
+   "n": 34,
+   "ci95": [
+    0.77,
+    0.97
+   ]
+  },
+  "citation_accuracy": {
+   "value": 0.932,
+   "n": 133,
+   "ci95": [
+    0.876,
+    0.964
+   ]
+  },
+  "cites_gold_page": {
+   "value": 0.912,
+   "n": 34,
+   "ci95": [
+    0.77,
+    0.97
+   ]
+  }
+ },
+ "refusals": {
+  "refused_unanswerable": {
+   "value": 0.875,
+   "n": 8,
+   "ci95": [
+    0.529,
+    0.978
+   ]
+  },
+  "wrongly_refused": {
+   "value": 0.105,
+   "n": 38,
+   "ci95": [
+    0.042,
+    0.241
+   ]
+  }
+ },
+ "latency_seconds": {
+  "p50": 8.966,
+  "p95": 35.193
+ },
+ "cost": {
+  "prompt_tokens_mean": 2222.609,
+  "output_tokens_mean": 100.043,
+  "usd_per_1000_queries": 0.414,
+  "priced_as": "openai/gpt-oss-20b",
+  "actual_spend_usd": 0
+ },
+ "judge_failures": 0,
+ "cut_off_answers": 1,
+ "per_question": {
+  "q001": {
+   "type": "procedure",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.57
+  },
+  "q002": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q005": {
+   "type": "procedure",
+   "author": "claude",
+   "refusal": "not_in_sources",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q006": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q007": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q008": {
+   "type": "list",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q009": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.67
+  },
+  "q010": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q011": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q012": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q016": {
+   "type": "list",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q019": {
+   "type": "procedure",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q020": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q021": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "not_in_sources",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q022": {
+   "type": "list",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q023": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q025": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.67
+  },
+  "q027": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q032": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "not_in_sources",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q033": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q036": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q040": {
+   "type": "procedure",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.8
+  },
+  "q041": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "not_in_sources",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q046": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q048": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q049": {
+   "type": "troubleshooting",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q050": {
+   "type": "troubleshooting",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q052": {
+   "type": "troubleshooting",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.33
+  },
+  "q055": {
+   "type": "multi_part",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q060": {
+   "type": "troubleshooting",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q061": {
+   "type": "troubleshooting",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": true,
+   "completeness": 1.0
+  },
+  "q065": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.5
+  },
+  "q067": {
+   "type": "fact",
+   "author": "claude",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q083": {
+   "type": "procedure",
+   "author": "owner",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.86
+  },
+  "q084": {
+   "type": "troubleshooting",
+   "author": "owner",
+   "refusal": "",
+   "hit@5": 0.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q087": {
+   "type": "list",
+   "author": "owner",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.67
+  },
+  "q088": {
+   "type": "multi_part",
+   "author": "owner",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 0.0,
+   "correct": false,
+   "completeness": 0.29
+  },
+  "q090": {
+   "type": "procedure",
+   "author": "owner",
+   "refusal": "",
+   "hit@5": 1.0,
+   "all@5": 1.0,
+   "correct": false,
+   "completeness": 0.0
+  },
+  "q071": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q073": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q074": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "low_score"
+  },
+  "q075": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q076": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q078": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q079": {
+   "type": "unanswerable",
+   "author": "claude",
+   "refusal": "not_in_sources"
+  },
+  "q086": {
+   "type": "unanswerable",
+   "author": "owner",
+   "refusal": ""
+  }
+ }
+}
