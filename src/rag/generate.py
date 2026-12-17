@@ -135,10 +135,12 @@ def answer(
         return result
 
     # Seen once the question was already answered and cited: "... in the standard [1]. NOT_FOUND"
+    # Or after a refusal in prose, with nothing cited: "The sources do not contain ... NOT_FOUND"
+    said_not_found = raw.endswith(NOT_FOUND)
     raw = raw.removesuffix(NOT_FOUND).rstrip()
     text, result.citations, result.invalid_citations = resolve_citations(raw, sources)
     if not result.citations:
-        result.refusal = "uncited"
+        result.refusal = "not_in_sources" if said_not_found else "uncited"
         return result
     result.text = text
     return result

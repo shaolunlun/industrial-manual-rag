@@ -111,3 +111,8 @@ def test_silent_truncation_is_detected():
 
 def test_api_key_never_shows_in_a_printed_config():
     assert "s3cret" not in repr(LLMConfig("http://x", "m", "s3cret", ""))
+
+
+def test_a_prose_refusal_ending_in_not_found_is_the_models_own_refusal():
+    a = ask("The sources do not contain information about this, or how to do it. NOT_FOUND")
+    assert a.refusal == "not_in_sources"

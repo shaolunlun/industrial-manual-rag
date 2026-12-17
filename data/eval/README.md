@@ -27,6 +27,10 @@ Each line in `described` is one action the technician took. Step numbers refer t
 - Extra actions that the procedure doesn't mention are not deviations.
 - A checklist without a required order (`"ordered": false`) can't have reordered steps.
 
+## Split
+
+`splits.json` (made once by `scripts/make_split.py`, seed 42) divides the questions by type and author into `dev` (44, used to choose settings) and `test` (46, used only for the final numbers). Questions that had been tried while building the baseline were put in `dev` on purpose.
+
 ## Known limits
 
 - The drafts were written by an LLM that had the source page in front of it. That makes questions easier than real ones, because they tend to share words with the manual. Rephrasing and owner-written questions reduce this; they don't remove it.

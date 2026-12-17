@@ -1,0 +1,164 @@
+{
+ "checked": 20,
+ "agreement": {
+  "value": 0.8,
+  "n": 20,
+  "ci95": [
+   0.584,
+   0.919
+  ]
+ },
+ "cohens_kappa": 0.6,
+ "agreement_weighted_to_all_verdicts": 0.947,
+ "verdicts_covered": "234 of 234",
+ "by_check": {
+  "cited, judge said bad": "2 of 4",
+  "cited, judge said good": "4 of 4",
+  "consistent, judge said bad": "1 of 2",
+  "consistent, judge said good": "2 of 2",
+  "key_point, judge said bad": "3 of 4",
+  "key_point, judge said good": "4 of 4"
+ },
+ "verdicts": [
+  {
+   "id": "q013",
+   "check": "key_point",
+   "item": "Involve your employees",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q091",
+   "check": "key_point",
+   "item": "Use a suitable enclosure and clean regularly",
+   "judge": false,
+   "owner": false
+  },
+  {
+   "id": "q031",
+   "check": "cited",
+   "item": "If height is the protection, they must be elevated 8 feet (2.44 meters) or more above the floor",
+   "judge": false,
+   "owner": true
+  },
+  {
+   "id": "q062",
+   "check": "key_point",
+   "item": "Disconnect the motor from the drive",
+   "judge": false,
+   "owner": false
+  },
+  {
+   "id": "q013",
+   "check": "key_point",
+   "item": "Conduct a preliminary job review",
+   "judge": false,
+   "owner": true
+  },
+  {
+   "id": "q034",
+   "check": "consistent",
+   "item": "",
+   "judge": false,
+   "owner": true
+  },
+  {
+   "id": "q015",
+   "check": "cited",
+   "item": "Personal protective equipment (PPE) comes in the third position in the order of precedence and effectiveness of hazard control",
+   "judge": false,
+   "owner": false
+  },
+  {
+   "id": "q045",
+   "check": "key_point",
+   "item": "No internal fuses",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q018",
+   "check": "cited",
+   "item": "and perform no other duties that interfere with the attendant\u2019s primary duties",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q043",
+   "check": "consistent",
+   "item": "",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q054",
+   "check": "cited",
+   "item": "Press ENTER to confirm the new parameter value",
+   "judge": false,
+   "owner": true
+  },
+  {
+   "id": "q051",
+   "check": "consistent",
+   "item": "",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q028",
+   "check": "cited",
+   "item": "100 milliamps through the body can cause extreme pain, respiratory arrest, severe muscular contractions, and death is possible",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q057",
+   "check": "key_point",
+   "item": "Check the acceleration time and increase it if too short",
+   "judge": false,
+   "owner": false
+  },
+  {
+   "id": "q017",
+   "check": "key_point",
+   "item": "Reconfigure work stations to minimize twisting",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q013",
+   "check": "cited",
+   "item": "Use visual records. Sometimes, photographing or videotaping the worker performing the job can be helpful for a more detailed analysis",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q013",
+   "check": "key_point",
+   "item": "List, rank and set priorities for hazardous jobs",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q017",
+   "check": "cited",
+   "item": "Move castings from the ground and place them closer to the work zone to minimize lifting. Ideally, place them at waist height or on an adjustable platform or pallet",
+   "judge": true,
+   "owner": true
+  },
+  {
+   "id": "q057",
+   "check": "consistent",
+   "item": "",
+   "judge": false,
+   "owner": false
+  },
+  {
+   "id": "q029",
+   "check": "cited",
+   "item": "Total safe distance: 10 feet (3.05 meters) + 12 inches (30.48 centimeters) = 10 feet 12 inches (3.3 meters)",
+   "judge": false,
+   "owner": false
+  }
+ ]
+}

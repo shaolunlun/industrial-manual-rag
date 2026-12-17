@@ -1,0 +1,1980 @@
+{
+ "judge": "granite4.1-8b-judge",
+ "right": {
+  "key_point, own answer": "119 of 119",
+  "key_point, other answer": "37 of 37",
+  "support, own pages": "36 of 37",
+  "support, other pages": "35 of 37",
+  "consistency, changed number": "9 of 16"
+ },
+ "cases": [
+  {
+   "check": "key_point, own answer",
+   "id": "q003",
+   "expected": true,
+   "verdict": true,
+   "item": "Allowed when the energy-isolating device cannot be locked out",
+   "reason": "The answer explicitly states that tagout can be used when the energy-isolating device cannot be locked out, which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q003",
+   "expected": true,
+   "verdict": true,
+   "item": "If the device can be locked out, tagout must give protection equal to lockout",
+   "reason": "The answer explicitly states that if the energy-isolating device can be locked out, tagout is only allowed when it provides protection equal to lockout, and it further specifies the additional safety measures required to achieve this equivalence."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q003",
+   "expected": true,
+   "verdict": true,
+   "item": "At least one added safety measure is needed, e.g. removing a valve handle or blocking a controlling switch",
+   "reason": "The answer explicitly states that at least one added safety measure is required when using tagout instead of lockout, providing examples such as removing a valve handle or blocking a controlling switch."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q003",
+   "expected": false,
+   "verdict": false,
+   "item": "Allowed when the energy-isolating device cannot be locked out",
+   "reason": "The provided answer discusses the data retention capabilities of super capacitors in PLC units and does not mention tagout or lockout, nor does it address the condition under which tagout can replace lockout or any additional protection required."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q003",
+   "expected": true,
+   "verdict": true,
+   "item": "Tagout can be used when the energy-isolating device cannot be locked out. If it can be locked out, tagout is only allowed when it gives protection equal to lockout. That means following all tagout provisions and using at least one added safety measure, such as removing a valve handle, blocking a controlling switch, opening an extra disconnecting device or removing an isolating circuit element.",
+   "reason": "The source text states that tagout devices may be used instead of lockout devices when the energy-isolating device cannot be locked out, or when it can be locked out but the employer implements a tagout system that provides equal protection. It specifies that equal protection requires compliance with all tagout-related provisions and the inclusion of at least one additional safety measure (e.g., removing a valve handle, blocking a switch, etc.)."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q003",
+   "expected": false,
+   "verdict": false,
+   "item": "Tagout can be used when the energy-isolating device cannot be locked out. If it can be locked out, tagout is only allowed when it gives protection equal to lockout. That means following all tagout provisions and using at least one added safety measure, such as removing a valve handle, blocking a controlling switch, opening an extra disconnecting device or removing an isolating circuit element.",
+   "reason": "The source text discusses battery backup and super capacitor backup periods for CLICK PLC units, and provides instructions for installing a battery. It does not mention tagout or lockout procedures, nor does it discuss any conditions under which tagout can be used instead of lockout or any additional protective measures required."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q004",
+   "expected": true,
+   "verdict": true,
+   "item": "At least 50 pounds",
+   "reason": "The answer explicitly states that the attachment must have a minimum unlocking strength of 50 pounds, which directly satisfies the required fact of at least 50 pounds."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q004",
+   "expected": false,
+   "verdict": false,
+   "item": "At least 50 pounds",
+   "reason": "The answer provides step-by-step instructions for installing a module onto a PLC, but it does not mention any force or weight requirement for the tag's attachment."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q004",
+   "expected": true,
+   "verdict": true,
+   "item": "The attachment must have a minimum unlocking strength of 50 pounds.",
+   "reason": "The source text specifies that tag attachments must have a minimum unlocking strength of 50 pounds to minimize the likelihood of premature or accidental removal."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q004",
+   "expected": false,
+   "verdict": false,
+   "item": "The attachment must have a minimum unlocking strength of 50 pounds.",
+   "reason": "The source text describes the physical connection of CLICK PLCs and I/O modules using extension ports and latch tabs, but it does not mention any specific force or strength requirements for the attachment. There is no mention of a minimum unlocking strength of 50 pounds or any quantitative force specification."
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q004",
+   "expected": false,
+   "verdict": false,
+   "item": "The attachment must have a minimum unlocking strength of 151 pounds.",
+   "reason": "The answer states that the minimum unlocking strength required is 151 pounds, which directly contradicts the reference answer that specifies a minimum unlocking strength of 50 pounds. Since the values are different and one cannot be true if the other is true, the answer is inconsistent with the reference."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "Involve your employees",
+   "reason": "The answer explicitly includes the step 'Involve your employees' as the first item in the list of steps for a job hazard analysis."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "Review your accident history",
+   "reason": "The answer explicitly includes the step 'Review your accident history' as the second item in the numbered list of steps for a job hazard analysis."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "Conduct a preliminary job review",
+   "reason": "The answer includes the step 'Conduct a preliminary job review' as the third item in the numbered list of steps for a job hazard analysis."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "List, rank and set priorities for hazardous jobs",
+   "reason": "The answer includes the step 'List, rank and set priorities for hazardous jobs' as part of the numbered steps of a job hazard analysis."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "Outline the steps or tasks",
+   "reason": "The answer includes a step that explicitly mentions 'Outline the steps or tasks of the job,' which directly satisfies the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "No invented extra steps",
+   "reason": "The answer lists exactly five steps that match the typical steps of a job hazard analysis without adding any invented or extra steps."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q013",
+   "expected": false,
+   "verdict": false,
+   "item": "Involve your employees",
+   "reason": "The provided answer discusses wire gauges for terminals and does not mention involving employees or any steps of a job hazard analysis."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q013",
+   "expected": true,
+   "verdict": true,
+   "item": "1. Involve your employees. 2. Review your accident history. 3. Conduct a preliminary job review. 4. List, rank and set priorities for hazardous jobs. 5. Outline the steps or tasks of the job.",
+   "reason": "The source text explicitly lists the steps of a job hazard analysis in the order provided in the claim: first involving employees, then reviewing accident history, conducting a preliminary job review, listing and prioritizing hazardous jobs, and finally outlining the steps or tasks of the job."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q013",
+   "expected": false,
+   "verdict": false,
+   "item": "1. Involve your employees. 2. Review your accident history. 3. Conduct a preliminary job review. 4. List, rank and set priorities for hazardous jobs. 5. Outline the steps or tasks of the job.",
+   "reason": "The source text is about wiring guidelines for CLICK PLCs and does not mention any steps of a job hazard analysis. The claim lists steps related to conducting a job hazard analysis, which is unrelated to the provided source."
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q013",
+   "expected": false,
+   "verdict": true,
+   "item": "4. Involve your employees. 2. Review your accident history. 3. Conduct a preliminary job review. 4. List, rank and set priorities for hazardous jobs. 5. Outline the steps or tasks of the job.",
+   "reason": "The answer follows the same sequence of steps as the reference answer, with no contradictions or additional incorrect steps."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "Highest injury or illness rates",
+   "reason": "The answer explicitly mentions 'Jobs with the highest injury or illness rates' as one of the criteria for prioritizing job hazard analyses."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "Potential for severe or disabling injury, even with no accident history",
+   "reason": "The answer explicitly mentions jobs that could cause severe or disabling injuries even without past accidents, which directly matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "One simple human error could lead to severe injury",
+   "reason": "The answer explicitly includes the phrase 'one simple human error could cause severe injury,' directly matching the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "New jobs or jobs whose processes or procedures changed",
+   "reason": "The answer explicitly mentions 'jobs that are new or have changed' as one of the criteria for prioritizing job hazard analyses."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "Complex enough to require written instructions",
+   "reason": "The answer explicitly includes the phrase 'jobs complex enough to require written instructions' as part of the list of jobs that should undergo a job hazard analysis first."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q014",
+   "expected": false,
+   "verdict": false,
+   "item": "Highest injury or illness rates",
+   "reason": "The answer discusses adding external fuses to I/O circuits based on current ratings, but it does not mention injury or illness rates or prioritize jobs based on them."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q014",
+   "expected": true,
+   "verdict": true,
+   "item": "Jobs with the highest injury or illness rates; jobs that could cause severe or disabling injuries even without past accidents; jobs where one simple human error could cause severe injury; jobs that are new or have changed; and jobs complex enough to need written instructions.",
+   "reason": "The source text explicitly lists the types of jobs that should be prioritized for a job hazard analysis, matching the claim verbatim."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q014",
+   "expected": false,
+   "verdict": false,
+   "item": "Jobs with the highest injury or illness rates; jobs that could cause severe or disabling injuries even without past accidents; jobs where one simple human error could cause severe injury; jobs that are new or have changed; and jobs complex enough to need written instructions.",
+   "reason": "The source text discusses fuse protection for PLC input power and I/O module circuits, focusing on external circuit protection, fuse sizing, and the need for external fuses to protect I/O wiring. It does not mention job hazard analysis, injury rates, or any criteria for prioritizing job hazard analyses."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q015",
+   "expected": true,
+   "verdict": true,
+   "item": "Engineering controls first",
+   "reason": "The answer explicitly states that engineering controls should be tried first, which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q015",
+   "expected": true,
+   "verdict": true,
+   "item": "Administrative controls second",
+   "reason": "The answer states that engineering controls come first, administrative controls are second, and PPE is third and last. This matches the required fact that administrative controls should be second."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q015",
+   "expected": true,
+   "verdict": true,
+   "item": "PPE third (last)",
+   "reason": "The answer explicitly states that personal protective equipment (PPE) is third and last in the order of hazard controls, after engineering and administrative controls."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q015",
+   "expected": false,
+   "verdict": false,
+   "item": "Engineering controls first",
+   "reason": "The provided answer discusses temperature, humidity, and voltage ranges, which are unrelated to the required fact about the order of hazard controls, specifically that engineering controls should be tried first and PPE comes later."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q015",
+   "expected": true,
+   "verdict": true,
+   "item": "Engineering controls come first, then administrative controls. Personal protective equipment is third and last.",
+   "reason": "The source text explicitly lists the order of precedence for hazard controls as: 1) Engineering controls, 2) Administrative controls, 3) Personal protective equipment (PPE). This directly matches the claim."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q015",
+   "expected": false,
+   "verdict": false,
+   "item": "Engineering controls come first, then administrative controls. Personal protective equipment is third and last.",
+   "reason": "The source text discusses maintenance procedures for a CLICK PLC, including checking LED indicators, project backups, operating environment, and operating voltage. It does not mention hazard control, engineering controls, administrative controls, or personal protective equipment (PPE). Therefore, there is no information to support or refute the claim about the order of hazard controls."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q017",
+   "expected": true,
+   "verdict": true,
+   "item": "Move castings off the ground / closer to the work zone (ideally waist height or adjustable platform)",
+   "reason": "The answer explicitly mentions moving the castings off the ground and positioning them closer to the work zone, ideally at waist height or on an adjustable platform, which directly addresses the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q017",
+   "expected": true,
+   "verdict": true,
+   "item": "Train workers not to twist while lifting",
+   "reason": "The answer explicitly includes the instruction to 'train workers not to twist while lifting,' which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q017",
+   "expected": true,
+   "verdict": true,
+   "item": "Reconfigure work stations to minimize twisting",
+   "reason": "The answer explicitly mentions \"rearrange work stations to minimize twisting,\" which directly satisfies the required fact about reconfiguring work stations to reduce twisting motions."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q017",
+   "expected": false,
+   "verdict": false,
+   "item": "Move castings off the ground / closer to the work zone (ideally waist height or adjustable platform)",
+   "reason": "The provided answer discusses troubleshooting steps for a PLC (Programmable Logic Controller) system, such as power cycling, downloading projects, resetting to factory defaults, and replacing the PLC unit. None of these steps relate to the OSHA grinding example or the suggested control of moving castings off the ground to waist height or using an adjustable platform."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q017",
+   "expected": true,
+   "verdict": true,
+   "item": "Move the castings off the ground and closer to the work zone, ideally at waist height or on an adjustable platform or pallet; train workers not to twist while lifting, and rearrange work stations to minimize twisting.",
+   "reason": "The source text explicitly lists two hazard controls: (1) moving castings from the ground to a higher, more ergonomic position such as waist height or on a platform/pallet, and (2) training workers to avoid twisting during lifts and reconfiguring workstations accordingly. These match the claim verbatim."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q017",
+   "expected": false,
+   "verdict": false,
+   "item": "Move the castings off the ground and closer to the work zone, ideally at waist height or on an adjustable platform or pallet; train workers not to twist while lifting, and rearrange work stations to minimize twisting.",
+   "reason": "The source text is about error codes for a CLICK PLC system and does not mention OSHA's grinding example or any ergonomic controls for lifting castings. Therefore, there is no information in the source to support or refute the claim about moving castings, training workers, or rearranging workstations."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Remain outside unless relieved by another authorized attendant",
+   "reason": "The answer explicitly states 'Stay outside unless relieved by another authorized attendant,' which directly matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Perform non-entry rescues when specified",
+   "reason": "The answer explicitly includes the phrase 'perform non-entry rescues when the rescue procedure says so,' which directly states the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Know existing and potential hazards",
+   "reason": "The answer explicitly includes the phrase 'know the existing and potential hazards' as part of the duties of the attendant during a permit-required confined space entry."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Maintain communication with and an accurate account of entrants",
+   "reason": "The answer explicitly includes the phrase 'keep in communication with, and an accurate account of, the entrants,' which directly states the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Order evacuation when conditions require it",
+   "reason": "The answer explicitly includes the instruction 'order evacuation when needed,' which directly satisfies the required fact to order evacuation when conditions require it."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Summon rescue and other services in an emergency",
+   "reason": "The answer explicitly includes the instruction 'summon rescue in an emergency' as part of the attendant's duties."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Keep unauthorized people away",
+   "reason": "The answer explicitly includes the instruction 'keep unauthorized people away' as part of the attendant's responsibilities during a permit-required confined space entry."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Inform entrants and the entry supervisor of unauthorized entry",
+   "reason": "The answer explicitly includes the statement 'inform entrants and the entry supervisor about unauthorized entry' as part of the duties of the attendant."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Perform no duties that interfere",
+   "reason": "The answer explicitly includes the statement 'do nothing that interferes with these duties,' which directly addresses the required fact to perform no duties that interfere."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q018",
+   "expected": false,
+   "verdict": false,
+   "item": "Remain outside unless relieved by another authorized attendant",
+   "reason": "The provided answer discusses electrical leakage current and resistor installation, which is unrelated to the required action of an attendant during a permit-required confined space entry. It does not mention remaining outside or being relieved by another authorized attendant."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q018",
+   "expected": true,
+   "verdict": true,
+   "item": "Stay outside unless relieved by another authorized attendant; perform non-entry rescues when the rescue procedure says so; know the existing and potential hazards; keep in communication with, and an accurate account of, the entrants; order evacuation when needed; summon rescue in an emergency; keep unauthorized people away; inform entrants and the entry supervisor about unauthorized entry; and do nothing that interferes with these duties.",
+   "reason": "The source text lists the duties of the attendant during a permit-required confined space entry, which exactly matches the claim provided. It includes staying outside unless relieved, performing non-entry rescues as specified, knowing hazards, maintaining communication and accounting of entrants, ordering evacuation under specified conditions, summoning rescue in emergencies, ensuring unauthorized individuals stay away or exit, informing entrants and the entry supervisor about unauthorized entry, and not performing any duties that interfere with these primary responsibilities."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q018",
+   "expected": false,
+   "verdict": false,
+   "item": "Stay outside unless relieved by another authorized attendant; perform non-entry rescues when the rescue procedure says so; know the existing and potential hazards; keep in communication with, and an accurate account of, the entrants; order evacuation when needed; summon rescue in an emergency; keep unauthorized people away; inform entrants and the entry supervisor about unauthorized entry; and do nothing that interferes with these duties.",
+   "reason": "The source text is about troubleshooting output modules in a PLC system, including checking I/O configuration and handling various symptoms of the modules. It does not mention permit-required confined space entries, attendants, or any of the duties listed in the claim."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q024",
+   "expected": true,
+   "verdict": true,
+   "item": "When ordered by the authorized person",
+   "reason": "The answer explicitly mentions that you must exit the permit space 'as soon as possible when the authorized person orders it,' directly addressing the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q024",
+   "expected": true,
+   "verdict": true,
+   "item": "When recognizing warning signs or symptoms of exposure",
+   "reason": "The answer explicitly includes the phrase 'when you recognize warning signs or symptoms of exposure,' which directly matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q024",
+   "expected": true,
+   "verdict": true,
+   "item": "When a prohibited condition exists",
+   "reason": "The answer explicitly mentions 'when a prohibited condition exists' as one of the reasons to exit the permit space."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q024",
+   "expected": true,
+   "verdict": true,
+   "item": "When an automatic alarm is activated",
+   "reason": "The answer explicitly mentions that you must exit the permit space \"when an automatic alarm goes off,\" which directly satisfies the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q024",
+   "expected": false,
+   "verdict": false,
+   "item": "When ordered by the authorized person",
+   "reason": "The answer provides a step-by-step menu navigation procedure for a device, but it does not mention any condition for leaving a permit space or being ordered by an authorized person."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q024",
+   "expected": true,
+   "verdict": true,
+   "item": "As soon as possible when the authorized person orders it, when you recognize warning signs or symptoms of exposure, when a prohibited condition exists, or when an automatic alarm goes off.",
+   "reason": "The source text under 'Authorized entrant' lists the conditions under which an authorized entrant must exit the permit space: (1) ordered by the authorized person, (2) recognizing warning signs or symptoms of exposure, (3) a prohibited condition exists, or (4) an automatic alarm is activated. The claim matches these conditions exactly, stating the entrant must leave 'as soon as possible' under each of these scenarios."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q024",
+   "expected": false,
+   "verdict": false,
+   "item": "As soon as possible when the authorized person orders it, when you recognize warning signs or symptoms of exposure, when a prohibited condition exists, or when an automatic alarm goes off.",
+   "reason": "The source text provides detailed instructions for setting parameters and PLC modes in a drive system, but it does not mention any conditions or procedures related to exiting a permit space. The claim about exiting the permit space is not supported by the given source."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q026",
+   "expected": true,
+   "verdict": true,
+   "item": "Shut off the current immediately",
+   "reason": "The answer explicitly states 'Shut off the current immediately' as the first step to take when a coworker is stuck to a live wire."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q026",
+   "expected": true,
+   "verdict": true,
+   "item": "If not possible, push or pull the person away with a non-conducting object such as wood",
+   "reason": "The answer explicitly mentions using a non-conducting object like wood to push or pull the person away if shutting off the current is not possible, directly stating the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q026",
+   "expected": true,
+   "verdict": true,
+   "item": "Protect yourself from shock",
+   "reason": "The answer explicitly mentions 'protect yourself from shock' as part of the safety instructions when assisting a coworker stuck to a live wire."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q026",
+   "expected": false,
+   "verdict": false,
+   "item": "Shut off the current immediately",
+   "reason": "The answer mentions a drive stopping or being in base block, which is unrelated to shutting off electrical current. It does not state the required fact of shutting off the current immediately."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q026",
+   "expected": true,
+   "verdict": true,
+   "item": "Shut off the current immediately. If that isn't possible, use something non-conducting, such as a wooden board, pole or stick, to push or pull the person away from the contact. Act quickly but protect yourself from shock, and get emergency medical help.",
+   "reason": "The source text explicitly states that if a person is 'frozen' to a live electrical contact, the first step is to shut off the current immediately. If this is not possible, it advises using nonconducting materials like wood to safely move the person away. It also emphasizes acting quickly while protecting oneself from electrocution and seeking emergency medical help afterward."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q026",
+   "expected": false,
+   "verdict": false,
+   "item": "Shut off the current immediately. If that isn't possible, use something non-conducting, such as a wooden board, pole or stick, to push or pull the person away from the contact. Act quickly but protect yourself from shock, and get emergency medical help.",
+   "reason": "The source text describes the functions of LEDs on a keypad for a drive system (RUN, FWD, REV, STOP, PLC). It provides details about what each LED indicates regarding the drive's operational state. The text does not contain any information about electrical safety procedures, such as how to respond to a person stuck to a live wire, nor does it mention using non-conducting objects to push or pull someone away from an electrical source or any advice on protecting oneself from shock. Therefore, the claim about shutting off the current and using a non-conducting object to safely remove a person from a live wire is not supported by the source material."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q028",
+   "expected": true,
+   "verdict": true,
+   "item": "Extreme pain",
+   "reason": "The answer explicitly mentions 'extreme pain' as part of the effects of 100 mA passing through the body, within the context of severe muscular contractions and potential respiratory arrest and death."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q028",
+   "expected": true,
+   "verdict": true,
+   "item": "Respiratory arrest",
+   "reason": "The answer explicitly mentions 'respiratory arrest' as one of the effects of 100 mA passing through the body, alongside extreme pain and severe muscular contractions."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q028",
+   "expected": true,
+   "verdict": true,
+   "item": "Severe muscular contractions",
+   "reason": "The answer explicitly mentions \"severe muscular contractions\" as part of the effects of 100 mA through the body."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q028",
+   "expected": true,
+   "verdict": true,
+   "item": "Death is possible",
+   "reason": "The answer explicitly states that 'Death is possible' within the described effects of 100 mA passing through the body."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q028",
+   "expected": false,
+   "verdict": false,
+   "item": "Extreme pain",
+   "reason": "The answer discusses over-current during acceleration and checks motor cable and insulation, but it does not mention any effect on the human body or the presence of extreme pain."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q028",
+   "expected": true,
+   "verdict": true,
+   "item": "100 mA is in the 50-150 milliampere range: extreme pain, respiratory arrest and severe muscular contractions. Death is possible.",
+   "reason": "The source text specifies that currents between 50 and 150 milliamperes cause extreme pain, respiratory arrest, severe muscular contractions, and death is possible. Since 100 milliamperes falls within this 50–150 mA range, the claim accurately reflects the described effects."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q028",
+   "expected": false,
+   "verdict": false,
+   "item": "100 mA is in the 50-150 milliampere range: extreme pain, respiratory arrest and severe muscular contractions. Death is possible.",
+   "reason": "The source text discusses fault codes and diagnostic messages for a drive system, specifically mentioning an over-current fault (ocA) during acceleration. It provides a detailed list of actions and corrective measures for this fault but does not contain any information about electrical current through the human body, its effects, or the 50-150 milliampere range mentioned in the claim."
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q028",
+   "expected": false,
+   "verdict": false,
+   "item": "301 mA is in the 50-150 milliampere range: extreme pain, respiratory arrest and severe muscular contractions. Death is possible.",
+   "reason": "The answer incorrectly states that 301 mA falls within the 50-150 mA range, which contradicts the reference that specifies 100 mA is within that range. The numerical value in the answer is inconsistent with the reference."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q029",
+   "expected": true,
+   "verdict": true,
+   "item": "Base clearance of 10 feet",
+   "reason": "The answer explicitly mentions the base clearance of 10 feet as part of the calculation for the required distance from an 80,000-volt overhead line."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q029",
+   "expected": true,
+   "verdict": true,
+   "item": "Plus 4 inches per additional 10,000 volts above 50,000",
+   "reason": "The answer explicitly mentions the rule of adding 4 inches for each additional 10,000 volts above 50,000 volts, which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q029",
+   "expected": true,
+   "verdict": true,
+   "item": "Total of 11 feet",
+   "reason": "The answer calculates the required clearance as 10 feet plus an additional 12 inches (1 foot) for the 30,000 volts over 50,000 volts, resulting in a total of 11 feet. This matches the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q029",
+   "expected": false,
+   "verdict": false,
+   "item": "Base clearance of 10 feet",
+   "reason": "The answer provided discusses a ground fault and the shutdown of a motor, but it does not mention any distance or clearance related to an 80,000-volt overhead line."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q029",
+   "expected": true,
+   "verdict": true,
+   "item": "At least 11 feet: the basic clearance is 10 feet, plus 4 inches for each 10,000 volts above 50,000. 80,000 V is 30,000 V over, so 3 x 4 = 12 inches more.",
+   "reason": "The source text states that for voltages above 50,000 volts, the clearance increases by 4 inches for each additional 10,000 volts, starting from a base distance of 10 feet. For an 80,000-volt line, the excess voltage is 30,000 volts, which is 3 intervals of 10,000 volts. Thus, the additional clearance is 3 × 4 inches = 12 inches. Adding this to the base 10 feet (120 inches) gives a total of 132 inches, which is 11 feet (132 ÷ 12). Therefore, the claim correctly calculates the required distance."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q029",
+   "expected": false,
+   "verdict": true,
+   "item": "At least 11 feet: the basic clearance is 10 feet, plus 4 inches for each 10,000 volts above 50,000. 80,000 V is 30,000 V over, so 3 x 4 = 12 inches more.",
+   "reason": "The source text provides a formula for calculating the minimum clearance distance from high-voltage overhead lines based on voltage levels. It states: 'the basic clearance is 10 feet, plus 4 inches for each 10,000 volts above 50,000.' For an 80,000-volt line, the calculation is: 10 feet + (80,000 - 50,000) / 10,000 * 4 inches = 10 feet + 3 * 4 inches = 10 feet + 12 inches = 11 feet 12 inches, which is at least 11 feet. The claim matches this calculation."
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q029",
+   "expected": false,
+   "verdict": false,
+   "item": "At least 34 feet: the basic clearance is 10 feet, plus 4 inches for each 10,000 volts above 50,000. 80,000 V is 30,000 V over, so 3 x 4 = 12 inches more.",
+   "reason": "The reference answer calculates the required clearance as 10 feet base plus 12 inches (from 3 intervals of 4 inches each for the 30,000 volts over 50,000). Adding 10 feet + 1 foot (12 inches) gives 11 feet total. The provided answer incorrectly adds 12 inches to 10 feet and then states 34 feet, which does not match the calculation."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q030",
+   "expected": true,
+   "verdict": true,
+   "item": "Green (or green/yellow): equipment grounding conductor",
+   "reason": "The answer explicitly mentions that the green (or green with yellow stripes) wire is the equipment grounding conductor, which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q030",
+   "expected": true,
+   "verdict": true,
+   "item": "White (or gray): grounded conductor",
+   "reason": "The answer explicitly mentions that white or gray is the grounded conductor, which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q030",
+   "expected": true,
+   "verdict": true,
+   "item": "Black (or red): ungrounded / hot",
+   "reason": "The answer explicitly states that black (often also red) is an ungrounded, 'hot' wire, which matches the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q030",
+   "expected": false,
+   "verdict": false,
+   "item": "Green (or green/yellow): equipment grounding conductor",
+   "reason": "The answer discusses a fault condition on a 460 V drive and the DC bus voltage thresholds, but it does not mention the meaning of green, white, or black wire insulation."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q030",
+   "expected": true,
+   "verdict": true,
+   "item": "Green (or green with yellow stripes) is the equipment grounding conductor. White or gray is the grounded conductor. Black (often also red) is an ungrounded, 'hot' wire.",
+   "reason": "The source text explicitly states the meanings of the color-coded insulation: green or green with yellow stripes for equipment grounding conductors, white or gray for grounded conductors, and black (or red) for ungrounded, 'hot' wires."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q030",
+   "expected": false,
+   "verdict": false,
+   "item": "Green (or green with yellow stripes) is the equipment grounding conductor. White or gray is the grounded conductor. Black (often also red) is an ungrounded, 'hot' wire.",
+   "reason": "The source text is about fault codes and electrical actions for a specific motor drive system (GS20(X) Keypad). It discusses over-voltage, low-voltage during acceleration and deceleration, and provides corrective actions related to voltage levels, wiring, and grounding. The text does not mention wire insulation colors or their meanings."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q031",
+   "expected": true,
+   "verdict": true,
+   "item": "50 volts or more",
+   "reason": "The answer explicitly states that exposed live parts must be guarded from 50 volts, which matches the required fact. It also provides additional information about the height requirement for elevation protection, but this does not affect the presence of the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q031",
+   "expected": true,
+   "verdict": true,
+   "item": "8 feet (2.44 m) or more above the floor",
+   "reason": "The answer explicitly states that if protection is provided by elevation, the exposed live parts must be at least 8 feet (2.44 meters) above the floor."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q031",
+   "expected": false,
+   "verdict": false,
+   "item": "50 volts or more",
+   "reason": "The provided answer discusses recharging DC link capacitors and disconnecting a motor from a drive, which is unrelated to the voltage level for guarding exposed live parts or the required height for protection."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q031",
+   "expected": true,
+   "verdict": true,
+   "item": "From 50 volts. If protected by elevation, the site should be 8 feet (2.44 m) or more above the floor.",
+   "reason": "The source text states: 'Effective guarding requires equipment with exposed parts operating at 50 volts or more to be placed where it is accessible only to authorized people qualified to work with it. Recommended locations are a room, vault, or similar enclosure; a balcony, gallery, or elevated platform; or a site elevated 8 feet (2.44 meters) or more above the floor.' This directly supports the claim about the voltage threshold and the required elevation for guarding."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q031",
+   "expected": false,
+   "verdict": false,
+   "item": "From 50 volts. If protected by elevation, the site should be 8 feet (2.44 m) or more above the floor.",
+   "reason": "The source text discusses recharging the DC link capacitors of drives that have not been used for a year and provides safety precautions, including waiting for display lamps to turn off and measuring voltage between + and - to confirm capacitor discharge. It also mentions that only qualified personnel should handle the drives and that insulated tools are required. However, the text does not mention any voltage threshold for guarding exposed live parts or any specific height requirement for elevation protection. The claim about guarding from 50 volts and requiring a height of 8 feet (2.44 m) is not supported by the source."
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q031",
+   "expected": false,
+   "verdict": false,
+   "item": "From 151 volts. If protected by elevation, the site should be 8 feet (2.44 m) or more above the floor.",
+   "reason": "The answer states that exposed live parts must be guarded from 151 volts, which contradicts the reference answer that specifies 50 volts as the threshold. The height requirement for elevation protection matches the reference, but the voltage threshold is incorrect."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q034",
+   "expected": true,
+   "verdict": true,
+   "item": "No",
+   "reason": "The answer explicitly states 'No.' and explains that emergency stop devices do not detect or prevent exposure to the hazard, only stopping motion after activation, thus confirming the required fact that emergency stop buttons do not count as machine safeguarding."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q034",
+   "expected": true,
+   "verdict": true,
+   "item": "They neither detect nor prevent exposure; they only act once someone activates them",
+   "reason": "The answer explicitly states that emergency stop devices 'neither detect nor prevent exposure' and 'only act once someone activates them,' which directly matches the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q034",
+   "expected": false,
+   "verdict": false,
+   "item": "No",
+   "reason": "The answer discusses maintenance tasks such as tightening screws, checking insulation, cleaning dust, and recharging capacitors, but it does not mention whether an emergency stop button qualifies as machine safeguarding."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q034",
+   "expected": true,
+   "verdict": true,
+   "item": "No. Emergency stop devices neither detect nor prevent exposure to the hazard; they only stop the motion after someone recognizes a hazard and activates them. They are complementary equipment.",
+   "reason": "The source text explicitly states that emergency stop devices are not considered machine safeguarding because they neither detect nor prevent employee exposure to machine hazards; they only initiate an action to stop hazardous motion when activated by an employee recognizing a hazard. The text categorizes them as complementary equipment."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q034",
+   "expected": false,
+   "verdict": false,
+   "item": "No. Emergency stop devices neither detect nor prevent exposure to the hazard; they only stop the motion after someone recognizes a hazard and activates them. They are complementary equipment.",
+   "reason": "The source text discusses maintenance and inspections of AC drives, focusing on components like motors, cooling systems, vibrations, voltage checks, and annual inspections such as tightening screws, checking corrosion, measuring insulation resistance, cleaning ventilation ports, and recharging capacitors. It does not mention emergency stop buttons or machine safeguarding."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q035",
+   "expected": true,
+   "verdict": true,
+   "item": "Two-hand control: concurrent and continued use of both hands",
+   "reason": "The answer explicitly states that a two-hand control requires 'concurrent and continued use of both hands,' which matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q035",
+   "expected": true,
+   "verdict": true,
+   "item": "Two-hand trip: concurrent use of both hands when the cycle starts (not continued)",
+   "reason": "The answer explicitly states that a two-hand trip requires concurrent use of both hands when the cycle starts and clarifies that continued use is not required, matching the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q035",
+   "expected": false,
+   "verdict": false,
+   "item": "Two-hand control: concurrent and continued use of both hands",
+   "reason": "The answer discusses resetting and power cycling a drive (STL1, STO1-SCM, STO2-SCM) but does not mention anything about concurrent and continued use of both hands, which is the defining characteristic of a two-hand control."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q035",
+   "expected": true,
+   "verdict": true,
+   "item": "A two-hand control needs concurrent and continued use of both hands, so the hands stay on the controls. A two-hand trip needs concurrent use of both hands, which keeps them out of the danger area when the cycle starts; continued use is not required.",
+   "reason": "The source text describes 'Two-Hand Control' as requiring concurrent and continued use of both hands, preventing them from entering the danger area throughout the operation. 'Two-Hand Trip' is described as requiring concurrent use of both hands, which keeps them out of the danger area when the machine cycle starts, with no need for continued use. This matches the claim's description of the differences between the two methods."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q035",
+   "expected": false,
+   "verdict": false,
+   "item": "A two-hand control needs concurrent and continued use of both hands, so the hands stay on the controls. A two-hand trip needs concurrent use of both hands, which keeps them out of the danger area when the cycle starts; continued use is not required.",
+   "reason": "The source text describes the Safe Torque Off (STO) function and its operation, detailing how STO1 and STO2 signals are used to stop the drive's output and the conditions under which errors like STL1 and STL2 occur. It explains that these errors require a power cycle to reset and that the STO function is designed for emergency stops. However, the text does not mention or compare two-hand control and two-hand trip mechanisms, nor does it discuss concurrent or continued use of hands in any context beyond the STO signals."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q037",
+   "expected": true,
+   "verdict": true,
+   "item": "Only when guards or safeguarding devices are infeasible",
+   "reason": "The answer explicitly states that secondary safeguarding (awareness signs) is acceptable only when primary safeguarding (guards or safeguarding devices) is infeasible."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q037",
+   "expected": true,
+   "verdict": true,
+   "item": "Secondary methods may supplement but not replace feasible primary safeguarding",
+   "reason": "The answer explicitly states that secondary methods (like awareness signs) may supplement but not replace feasible primary safeguarding, aligning directly with the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q037",
+   "expected": false,
+   "verdict": false,
+   "item": "Only when guards or safeguarding devices are infeasible",
+   "reason": "The answer discusses setting a parameter (P06.44) to enable a specific mode, but it does not mention the condition under which secondary safeguarding like awareness signs is acceptable. The required fact about using secondary safeguards only when primary guards are infeasible is absent."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q037",
+   "expected": true,
+   "verdict": true,
+   "item": "Only when guards or safeguarding devices cannot be installed because it is infeasible. If primary safeguarding is feasible, secondary methods may supplement it but not replace it.",
+   "reason": "The source text states that secondary safeguarding methods are acceptable only when primary safeguards (guards or safeguarding devices) cannot be installed due to infeasibility. It further clarifies that where primary safeguards are feasible, secondary methods may supplement them but must not replace them."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q037",
+   "expected": false,
+   "verdict": false,
+   "item": "Only when guards or safeguarding devices cannot be installed because it is infeasible. If primary safeguarding is feasible, secondary methods may supplement it but not replace it.",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q038",
+   "expected": true,
+   "verdict": true,
+   "item": "All conveyors in the series stop automatically when one stops",
+   "reason": "The answer explicitly states that 'All of them should stop automatically when one stops,' which directly matches the required fact."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q038",
+   "expected": true,
+   "verdict": true,
+   "item": "Emergency stops require manual resetting before resuming",
+   "reason": "The answer explicitly states that emergency stops require a manual reset before the conveyors can resume operation, directly addressing the required fact."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q038",
+   "expected": false,
+   "verdict": false,
+   "item": "All conveyors in the series stop automatically when one stops",
+   "reason": "The provided answer discusses safety precautions for a press machine and does not mention conveyors or their behavior when one stops."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q038",
+   "expected": true,
+   "verdict": true,
+   "item": "All of them should stop automatically when one stops. They should not restart by themselves: emergency stop controls must need a manual reset before the conveyors run again.",
+   "reason": "The source text states: 'When conveyors are arranged in a series, all should automatically stop whenever one stops.' and 'Equip conveyors with emergency stop controls that require manual resetting before resuming conveyor operation.' These directly support the claim that all conveyors in series should stop automatically when one stops, and that a manual reset is required before they can restart."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q038",
+   "expected": false,
+   "verdict": false,
+   "item": "All of them should stop automatically when one stops. They should not restart by themselves: emergency stop controls must need a manual reset before the conveyors run again.",
+   "reason": "The source text discusses safeguarding of mechanical power presses, including full-revolution and part-revolution clutches, and the use of presence-sensing devices, barrier guards, and two-hand controls. It does not mention conveyors, series operation, automatic stopping of multiple conveyors, or the behavior of conveyors after an emergency stop. Therefore, the claim about conveyors stopping automatically and requiring manual reset after an emergency stop is unrelated to the provided source."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q039",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q039",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q039",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q039",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q039",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q039",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q042",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q042",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q042",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q042",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q042",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q042",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q043",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q043",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q043",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q043",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q043",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q043",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q043",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q043",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q044",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q044",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q044",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q044",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q044",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q044",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q045",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q045",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q045",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q045",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q045",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q047",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q047",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q047",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q047",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q047",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q047",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q047",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q051",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q051",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q051",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q051",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q051",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q051",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q051",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q053",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q053",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q053",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q053",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q053",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q053",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q053",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q054",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q054",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q054",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q054",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q056",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q056",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q056",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q056",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q057",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q057",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q057",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q057",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q057",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q057",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q058",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q058",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q058",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q058",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q058",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q059",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q059",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q059",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q059",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q059",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q059",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q059",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q062",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q062",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q062",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q062",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q062",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q062",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q062",
+   "expected": false,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q064",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q064",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q064",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q066",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q066",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q066",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q066",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q066",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q066",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q066",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q068",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q068",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q068",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q068",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "consistency, changed number",
+   "id": "q068",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "Disabling guards or devices",
+   "reason": "The answer explicitly mentions 'Don't disable guards or devices to speed up production,' which directly states the required fact about disabling guards or devices."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "Bridging or tying down two-hand trips/controls",
+   "reason": "The answer explicitly mentions 'Don't bridge or tie down two-hand controls', which directly addresses the required fact about bridging or tying down two-hand trips/controls as a way not to set up the power press."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "Improperly adjusted pullbacks or restraints",
+   "reason": "The answer explicitly mentions 'don't leave pullbacks or restraints badly adjusted,' which directly states the required fact about improperly adjusted pullbacks or restraints."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "A coworker activating the controls while the operator works in the die",
+   "reason": "The answer explicitly mentions 'don't let a coworker work the controls while someone has their hands in the die', which directly states the required fact about a coworker activating the controls while the operator is in the die."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "Servicing without isolating energy and lockout/tagout",
+   "reason": "The answer explicitly mentions 'don't service the press without isolating it and locking it out,' which directly states the required fact about servicing without proper isolation and lockout/tagout."
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q089",
+   "expected": false,
+   "verdict": false,
+   "item": "Disabling guards or devices",
+   "reason": "The answer mentions that guards or safeguarding devices cannot be installed because it is infeasible, but it does not explicitly state that disabling guards or devices is a way to set up the power press. The required fact is not directly mentioned."
+  },
+  {
+   "check": "support, own pages",
+   "id": "q089",
+   "expected": true,
+   "verdict": true,
+   "item": "Don't disable guards or devices to speed up production; don't bridge or tie down two-hand controls so that one hand can start the press; don't leave pullbacks or restraints badly adjusted; don't let a coworker work the controls while someone has their hands in the die; and don't service the press without isolating it and locking it out.",
+   "reason": "The source text explicitly lists examples of inadequate or ineffective safeguarding and hazardous energy control practices for mechanical power presses. These examples directly correspond to the claim provided, detailing actions that should not be taken when setting up or operating a power press."
+  },
+  {
+   "check": "support, other pages",
+   "id": "q089",
+   "expected": false,
+   "verdict": true,
+   "item": "Don't disable guards or devices to speed up production; don't bridge or tie down two-hand controls so that one hand can start the press; don't leave pullbacks or restraints badly adjusted; don't let a coworker work the controls while someone has their hands in the die; and don't service the press without isolating it and locking it out.",
+   "reason": "The source text discusses secondary safeguarding methods and detection devices for protecting employees from machine hazards, emphasizing that these methods are supplemental and should not replace primary safeguarding methods. It mentions specific devices like probe detection (ring guard), presence-sensing devices, and two-hand controls, and implies that improper use or removal of these safeguards can lead to hazards. The claim lists several unsafe practices related to guards, controls, and lockout procedures, which align with the warnings about not disabling or improperly using safeguarding devices and the importance of proper adjustment and isolation during servicing."
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q091",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q091",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q091",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q092",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q092",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q092",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, own answer",
+   "id": "q092",
+   "expected": true,
+   "verdict": true,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "key_point, other answer",
+   "id": "q092",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, own pages",
+   "id": "q092",
+   "expected": true,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  },
+  {
+   "check": "support, other pages",
+   "id": "q092",
+   "expected": false,
+   "verdict": false,
+   "item": "[removed: AutomationDirect manual text]",
+   "reason": "[removed: AutomationDirect manual text]"
+  }
+ ]
+}

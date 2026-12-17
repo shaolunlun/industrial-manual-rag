@@ -20,6 +20,11 @@ from rag.chunk import count_tokens
 from rag.ingest import ROOT
 
 
+# Used when .env doesn't say otherwise. The judge is from another model family than the generator,
+# because a model tends to rate its own kind of answer too highly.
+DEFAULT_MODELS = {"LLM": "qwen3-8b-rag", "JUDGE": "granite4.1-8b-judge"}
+
+
 class PromptTruncated(RuntimeError):
     """The provider read far fewer tokens than we sent."""
 
@@ -36,7 +41,7 @@ class LLMConfig:
         load_dotenv(ROOT / ".env")
         return cls(
             base_url=os.getenv(f"{prefix}_BASE_URL", "http://localhost:11434/v1"),
-            model=os.getenv(f"{prefix}_MODEL", "qwen3-8b-rag"),
+            model=os.getenv(f"{prefix}_MODEL", DEFAULT_MODELS.get(prefix, "")),
             api_key=os.getenv(f"{prefix}_API_KEY", "ollama"),
             reasoning_effort=os.getenv(f"{prefix}_REASONING_EFFORT", "none"),
         )
@@ -58,8 +63,16 @@ class LLM:
             base_url=self.config.base_url, api_key=self.config.api_key, timeout=300
         )
 
-    def chat(self, system: str, user: str, max_tokens: int = 800) -> Completion:
+    def chat(
+        self, system: str, user: str, max_tokens: int = 800, schema: dict | None = None
+    ) -> Completion:
+        """With a JSON schema, the model can only produce text that fits it."""
         extra = {}
+        if schema:
+            extra["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "result", "strict": True, "schema": schema},
+            }
         if self.config.reasoning_effort:
             extra["reasoning_effort"] = self.config.reasoning_effort
         start = time.perf_counter()

@@ -1,0 +1,6 @@
+# granite4.1:8b with an 8k context window, for the evaluation judge. Same reason as the generator:
+# Ollama's /v1 endpoint ignores num_ctx and silently cuts prompts that are too long.
+#
+#   ollama create granite4.1-8b-judge -f ollama/granite4.1-8b-judge.Modelfile
+FROM granite4.1:8b
+PARAMETER num_ctx 8192

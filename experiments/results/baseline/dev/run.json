@@ -1,0 +1,16 @@
+{
+  "config": {
+    "name": "baseline",
+    "retriever": "dense",
+    "chunk_size": 256,
+    "chunk_overlap": 32,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "top_k": 5,
+    "min_score": 0.6,
+    "llm": "LLM"
+  },
+  "llm": "qwen3-8b-rag",
+  "judge": "granite4.1-8b-judge",
+  "started": "2026-12-16T14:15:24",
+  "git_commit": "c73e03e-dirty"
+}

@@ -1,0 +1,477 @@
+{
+ "model": "qwen3-8b-rag",
+ "scores": {
+  "skipped": {
+   "tp": 3,
+   "fp": 8,
+   "fn": 3,
+   "precision": 0.273,
+   "recall": 0.5
+  },
+  "merged": {
+   "tp": 3,
+   "fp": 13,
+   "fn": 1,
+   "precision": 0.188,
+   "recall": 0.75
+  },
+  "reordered": {
+   "tp": 1,
+   "fp": 9,
+   "fn": 5,
+   "precision": 0.1,
+   "recall": 0.167
+  },
+  "all": {
+   "tp": 7,
+   "fp": 30,
+   "fn": 9,
+   "precision": 0.189,
+   "recall": 0.438
+  },
+  "false_alarms_on_clean_cases": "3 of 3"
+ },
+ "cases": [
+  {
+   "id": "d01",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      5
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      6
+     ]
+    }
+   ],
+   "expected": [],
+   "comparison": "The technician followed the general intent of the procedure but made several deviations. They performed steps 1, 2, 3, 4, and 6, but with some changes in order and merging of steps."
+  },
+  {
+   "id": "d02",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      5
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "skipped",
+     "steps": [
+      5
+     ]
+    }
+   ],
+   "comparison": "The technician followed the general sequence of the documented procedure but made some deviations. They completed all the steps, but not in the exact order and some steps were combined."
+  },
+  {
+   "id": "d03",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      6
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      3,
+      4
+     ]
+    }
+   ],
+   "comparison": "The technician completed all the steps of the documented procedure, but some steps were merged or reordered compared to the documented sequence."
+  },
+  {
+   "id": "d04",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      4,
+      5
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      6
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      6
+     ]
+    }
+   ],
+   "comparison": "The technician performed the essential steps of the documented procedure but did not follow the sequence and some steps were combined or omitted."
+  },
+  {
+   "id": "d05",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      4
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      5
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      3
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "skipped",
+     "steps": [
+      2
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      4
+     ]
+    }
+   ],
+   "comparison": "The technician performed some of the steps from the documented procedure but did not follow the sequence or completed all steps correctly. The technician combined steps 3 and 4 into one action, skipped step 5, and reordered step 3 to occur before step 4."
+  },
+  {
+   "id": "d06",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      3,
+      5
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      5
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      3
+     ]
+    }
+   ],
+   "comparison": "The technician completed all the steps of the documented procedure, but with some deviations in the order and merging of steps."
+  },
+  {
+   "id": "d07",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      4
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      4
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "merged",
+     "steps": [
+      1,
+      3
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      2
+     ]
+    }
+   ],
+   "comparison": "The technician performed all the steps of the documented procedure, but with some deviations in how the steps were executed. The technician combined steps and altered the sequence in a way that may not fully align with the documented procedure."
+  },
+  {
+   "id": "d08",
+   "found": [],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      3
+     ]
+    }
+   ],
+   "comparison": "The technician performed all the required steps in the correct order, but used different wording to describe each action. The documented steps were completed in the same sequence as specified."
+  },
+  {
+   "id": "d09",
+   "found": [
+    {
+     "type": "skipped",
+     "steps": [
+      4
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      1
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      4
+     ]
+    }
+   ],
+   "comparison": "The technician completed all the steps of the documented procedure, but with some differences in wording and order."
+  },
+  {
+   "id": "d10",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      4
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "merged",
+     "steps": [
+      1,
+      2
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      4
+     ]
+    }
+   ],
+   "comparison": "The technician completed steps 1, 2, and 3, but combined steps 1 and 2 into a single action and omitted step 4."
+  },
+  {
+   "id": "d11",
+   "found": [
+    {
+     "type": "reordered",
+     "steps": [
+      2
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      2,
+      3
+     ]
+    }
+   ],
+   "comparison": "The technician completed all the steps of the documented procedure, but the order and some wording differ. The technician performed the actions in a different sequence and used slightly different wording, but all required steps were completed."
+  },
+  {
+   "id": "d12",
+   "found": [
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      4
+     ]
+    },
+    {
+     "type": "skipped",
+     "steps": [
+      5
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "skipped",
+     "steps": [
+      5
+     ]
+    }
+   ],
+   "comparison": "The technician completed most of the documented steps but missed the final confirmation step. They also combined multiple steps into a single action and omitted the final verification."
+  },
+  {
+   "id": "d13",
+   "found": [
+    {
+     "type": "skipped",
+     "steps": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "expected": [
+    {
+     "type": "reordered",
+     "steps": [
+      3,
+      4
+     ]
+    }
+   ],
+   "comparison": "The technician performed actions that are not directly aligned with the documented procedure. They checked voltage levels, opened STO channels, and cycled power, but these actions do not correspond to the specific voltage adjustment steps in the procedure. The technician did not follow the sequence of adjusting voltages as outlined in the documented steps."
+  },
+  {
+   "id": "d14",
+   "found": [
+    {
+     "type": "skipped",
+     "steps": [
+      6
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      1,
+      5
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    }
+   ],
+   "expected": [],
+   "comparison": "The technician performed all the required steps from the documented procedure, but some steps were rephrased or combined, and one step was omitted."
+  },
+  {
+   "id": "d15",
+   "found": [
+    {
+     "type": "skipped",
+     "steps": [
+      1
+     ]
+    },
+    {
+     "type": "merged",
+     "steps": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "reordered",
+     "steps": [
+      4
+     ]
+    }
+   ],
+   "expected": [],
+   "comparison": "The technician completed all the required steps of the documented procedure, but some steps were performed in a different order or combined, and one step was omitted."
+  }
+ ]
+}

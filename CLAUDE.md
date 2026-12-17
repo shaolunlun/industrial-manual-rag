@@ -33,7 +33,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Python 3.12 via **uv** (`uv sync`, `uv add <pkg>`, `uv run ...`). Add dependencies in the phase that first needs them. uv was installed with winget; if `uv` isn't found (the shell started before PATH was updated), prepend `C:\Users\shaol\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe` to PATH. `python` on PATH is the Microsoft Store alias: always use `uv run python`.
 - Hardware: Intel Core Ultra 7 155H, 16 GB RAM, NVIDIA RTX 4050 Laptop GPU with **6 GB VRAM**. Keep the GPU for Ollama; run sentence-transformers on CPU unless measured otherwise.
 - Ollama models: `qwen3:8b` (generator; pass `think: false`) and `granite4.1:8b` (judge; a different model family, to reduce self-preference bias). Both 8B models only partly fit in 6 GB VRAM. Measured with `scripts/smoke_test_llm.py`: 60–70% on GPU, 10–15 output tok/s, ~700–900 prompt tok/s at a 4k–8k context. The two can't share the GPU, so evaluation runs all generation first, then all judging.
-- Ollama's `/v1` endpoint ignores `num_ctx` and loads models with 4096 tokens here, then cuts longer prompts with no error. So the generator is `qwen3-8b-rag` = qwen3:8b + `num_ctx 8192`, built from `ollama/qwen3-8b-rag.Modelfile`. The judge needs the same treatment in Phase 4. `llm.py` raises `PromptTruncated` if it happens anyway. Thinking is turned off with `reasoning_effort: "none"`.
+- Ollama's `/v1` endpoint ignores `num_ctx` and loads models with 4096 tokens here, then cuts longer prompts with no error. So the generator is `qwen3-8b-rag` = qwen3:8b + `num_ctx 8192`, built from `ollama/qwen3-8b-rag.Modelfile`. The judge is `granite4.1-8b-judge`, built the same way. `llm.py` raises `PromptTruncated` if it happens anyway. Thinking is turned off with `reasoning_effort: "none"`.
 - Docker is not installed yet (needed in Phase 7).
 
 ## Repo layout
@@ -64,15 +64,28 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Only entries with `status: approved` count. `author` and `edited` record what the owner wrote or changed: report those numbers honestly, never mark a drafted question as the owner's.
 - Evidence with the same `part` = alternative pages; different parts = all needed.
 - The owner's 10 questions (q083–q092) keep their wording, typos included; their answers were drafted by Claude (`answer_author`). Report them separately too: they are vaguer than the drafted ones, which share words with the manuals.
-- Decide in Phase 4, before any ablation: split into dev (choose configs) and test (final numbers), stratified by type, so the best config isn't picked and reported on the same questions.
+- `data/eval/splits.json`: dev (44) for choosing configs, test (46) for final numbers, stratified by type and author. **Never run, read or tune on test**, except once for the baseline and once for the chosen config, both at the end of Phase 5 (`--split test --final`). Questions tried in Phase 2 were forced into dev.
 - The untouched LLM draft is in `notes/phase-03-draft/` (local only), to show what the review changed.
+
+## Evaluation harness (Phase 4)
+- Run: `uv run python -m rag.evaluate <config>` (config = file in `experiments/configs/`). It generates everything, then judges, then reports; it saves after every question and resumes. Recompute numbers only: `--steps report`. Results: `experiments/results/<config>/<split>/`, with chunk ids instead of source text.
+- A new setting = a new config file with a new name; the harness refuses to mix two configs in one folder.
+- Retrieval: `hit@k`/`all@k` need the chunk to contain the evidence quote (one part / all parts); `page@k` only needs the right page. Every quote fits inside one chunk at all 3 sizes, so sizes compare fairly.
+- Judge: small yes/no checks (`src/rag/judge.py`), replies cached in `data/cache/judge/`. A claim is the text up to its citation. Code handles exact things: the judge's quote must really be in the source, and numbers in a claim must be in the source or question.
+- "Correct" = all key points present and no contradiction; a refused answerable question scores 0.
+- After any change to the judge, run `scripts/check_judge.py` (cases with known verdicts), delete the config's `judgements.jsonl` and judge every config again: verdicts from different judge versions don't compare.
+- Judge vs owner, 20 blind verdicts balanced good/bad: 80% agreement, kappa 0.6; in all 4 disagreements the judge was stricter. Don't tune the judge on these 20: they are its only independent test.
+- Known judge weaknesses: rejects numbers the answer calculated correctly (q059: 390 VDC); sometimes calls a matching answer a contradiction (q034).
+- Baseline dev: hit@5 0.865, all@5 0.811, MRR 0.748, correct 0.541 (20/37), faithful 0.933, citations 0.867, refused 6/7. With 37 questions, a difference of 2–3 questions between configs is noise: compare question by question (paired), not just the averages.
+- Use `python -u` for long runs. A full dev run takes about 1 hour on this laptop (10 min generating; ~250 judge calls at ~11 s each, estimated); closing the lid pauses it.
+- Deviation baseline (one naive prompt, `uv run python -m rag.deviation`): precision 0.189, recall 0.438, false alarms on 3 of 3 clean cases. Phase 6: add a stronger prompt as a second baseline, and decide first how to avoid tuning on all 15 cases.
 
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
 - [x] 2. Baseline RAG: embed, retrieve top-k, generate with citations + refusals (local model); try 5 questions interactively
 - [x] 3. Evaluation set: 90 approved questions (75 answerable, 15 unanswerable; 10 written by the owner) + 15 deviation cases
-- [ ] 4. Evaluation harness + baseline: hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
+- [x] 4. Evaluation harness + baseline (dev split; test still untouched): hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
 - [ ] 5. Ablations: chunk size (≥3), embedding model (2), dense/BM25/hybrid, ± reranker, top-k, Ollama vs Groq; pick best config
 - [ ] 6. Deviation agent in LangGraph (tools: retrieve procedure, align steps, classify deviations) + its evaluation
 - [ ] 7. FastAPI (/ask, /check_procedure), Docker, Streamlit UI

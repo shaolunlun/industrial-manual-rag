@@ -1,0 +1,9 @@
+# What a query would cost on a paid plan. Actual spend is $0: everything runs locally.
+# Our own generator (qwen3:8b) had no provider on OpenRouter when checked on 2026-12-16, so the
+# cost uses its measured token counts and the price of a small hosted model instead.
+reference: openai/gpt-oss-20b
+models:
+  openai/gpt-oss-20b: {input: 0.17, output: 0.36}    # USD per 1M tokens
+  openai/gpt-oss-120b: {input: 0.33, output: 0.71}
+source: https://console.groq.com/docs/models
+checked: 2026-12-16
