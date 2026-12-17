@@ -86,6 +86,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Search on dev (30 setups, 37 questions): all within a few questions of each other. 128-token chunks are worst; 256 and 512 are equal at equal text; bge-base is no better than bge-small; the reranker helps a little on average and costs 1.2-2.6 s on CPU. Best: hybrid-small-512.
 - Chosen on dev by the rule fixed beforehand (a more complex setup needs at least 4 more correct answers): `dense-small-512-k5`, 27/37 against 20/37, p = 0.09.
 - **On test the gain disappeared: 22/38 against 24/38 for the baseline (4 won, 6 lost, p = 0.75)**, with 4 wrong refusals against 1 and 62% higher cost. Never quote the dev gain without this.
+- **Default for the app and the agent: the baseline** (dense, bge-small, 256/32, top 5, original prompt, local model). Decided after the test run: no measurable difference in correctness, but simpler, cheaper and fewer wrong refusals.
 - Best search is not best answers: hybrid-512-k5 found the most evidence (35/37) but gave 25 correct answers. The second prompt (`prompt: careful`) showed no benefit and is not used.
 - Groq (dev only, same search and prompt): gpt-oss-20b 28/37, gpt-oss-120b 27/37, local 27/37: no measurable difference in correctness, about 10 times faster. 86 requests used.
 - The consistency check of the judge often sees contradictions that aren't there (q044, q054). Report the count with all key points present next to "correct".
