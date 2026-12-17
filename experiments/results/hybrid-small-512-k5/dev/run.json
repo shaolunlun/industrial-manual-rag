@@ -1,0 +1,17 @@
+{
+  "config": {
+    "name": "hybrid-small-512-k5",
+    "retriever": "hybrid",
+    "chunk_size": 512,
+    "chunk_overlap": 64,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker": null,
+    "top_k": 5,
+    "min_score": 0.6,
+    "llm": "LLM"
+  },
+  "llm": "qwen3-8b-rag",
+  "judge": "granite4.1-8b-judge",
+  "started": "2026-12-17T12:42:23",
+  "git_commit": "2c8840d-dirty"
+}

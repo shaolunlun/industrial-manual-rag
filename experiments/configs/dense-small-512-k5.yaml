@@ -1,0 +1,9 @@
+# As simple as the baseline, but twice the text per chunk.
+name: dense-small-512-k5
+retriever: dense
+chunk_size: 512
+chunk_overlap: 64
+embedding_model: BAAI/bge-small-en-v1.5
+top_k: 5
+min_score: 0.6
+llm: LLM

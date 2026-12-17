@@ -1,0 +1,10 @@
+# First in the search comparison.
+name: hybrid-small-512-k3
+retriever: hybrid
+chunk_size: 512
+chunk_overlap: 64
+embedding_model: BAAI/bge-small-en-v1.5
+reranker: null
+top_k: 3
+min_score: 0.6
+llm: LLM

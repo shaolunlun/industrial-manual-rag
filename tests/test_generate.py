@@ -116,3 +116,9 @@ def test_api_key_never_shows_in_a_printed_config():
 def test_a_prose_refusal_ending_in_not_found_is_the_models_own_refusal():
     a = ask("The sources do not contain information about this, or how to do it. NOT_FOUND")
     assert a.refusal == "not_in_sources"
+
+
+def test_citations_in_other_brackets_are_understood():
+    a = ask("Do step two【2】. Wear gloves 【3†source】【2】.")
+    assert (a.refusal, a.text) == ("", "Do step two[2]. Wear gloves [3][2].")
+    assert [x.page for x in a.citations] == [15, 20]

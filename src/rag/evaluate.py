@@ -30,7 +30,7 @@ from rag.generate import Answer, answer, make_sources
 from rag.ingest import ROOT
 from rag.judge import judge, split_claims
 from rag.llm import LLM, LLMConfig
-from rag.retrieve import DenseRetriever, Hit
+from rag.retrieve import DenseRetriever, Hit, make_retriever
 
 EVAL = ROOT / "data" / "eval"
 EXPERIMENTS = ROOT / "experiments"
@@ -123,10 +123,8 @@ def answer_row(q: dict, a: Answer, top: list[Hit]) -> dict:
     }
 
 
-def make_retriever(config: dict) -> DenseRetriever:
-    if config["retriever"] != "dense":
-        raise ValueError(f"unknown retriever {config['retriever']!r}")
-    return DenseRetriever(config["chunk_size"], config["chunk_overlap"], config["embedding_model"])
+def generator(config: dict) -> LLMConfig:
+    return LLMConfig.from_env(config["llm"], config.get("model"))
 
 
 def generate(config: dict, questions: list[dict], out: Path) -> None:
@@ -134,11 +132,15 @@ def generate(config: dict, questions: list[dict], out: Path) -> None:
     todo = [q for q in questions if q["id"] not in done]
     if not todo:
         return
-    retriever, llm = make_retriever(config), LLM(LLMConfig.from_env(config["llm"]))
-    retriever.search("warm up", 1)
-    llm.chat("Reply with OK.", "Ready?", max_tokens=5)  # loading the model isn't query latency
+    retriever, llm = make_retriever(config), LLM(generator(config))
+    gate = DenseRetriever()  # the same "is this on topic?" check for every configuration
+    for r in (retriever, gate):
+        r.search("warm up", 1)
+    if not llm.config.hosted:
+        llm.chat("Reply with OK.", "Ready?", max_tokens=5)  # loading the model isn't query latency
     for i, q in enumerate(todo, 1):
-        a = answer(q["question"], retriever, llm, config["top_k"], config["min_score"])
+        a = answer(q["question"], retriever, llm, config["top_k"], config["min_score"], gate,
+                   config.get("prompt", "baseline"))  # fmt: skip
         append_jsonl(out, [answer_row(q, a, retriever.search(q["question"], max(KS)))])
         print(f"  answered {i}/{len(todo)} {q['id']} {a.refusal or 'ok'}", flush=True)
 
@@ -335,7 +337,7 @@ def start_run(folder: Path, config: dict) -> None:
                             capture_output=True, text=True).stdout.strip()  # fmt: skip
     info = {
         "config": config,
-        "llm": LLMConfig.from_env(config["llm"]).model,
+        "llm": generator(config).model,
         "judge": LLMConfig.from_env("JUDGE").model,
         "started": datetime.now().isoformat(timespec="seconds"),
         "git_commit": commit,
@@ -367,6 +369,8 @@ def main() -> None:
         judge_all(config, questions, answers, verdicts)
     if "report" in steps:
         prices = yaml.safe_load((EXPERIMENTS / "prices.yaml").read_text(encoding="utf-8"))
+        if (model := generator(config).model) in prices["models"]:
+            prices["reference"] = model  # a hosted model has its own price
         chunks = {c.id: c for c in make_retriever(config).chunks}
         summary = summarize(questions, read_jsonl(answers), read_jsonl(verdicts), chunks, prices)
         (folder / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")

@@ -37,6 +37,7 @@ DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
 # bge models were trained with this instruction in front of queries (never in front of passages).
 QUERY_PREFIX = {
     "BAAI/bge-small-en-v1.5": "Represent this sentence for searching relevant passages: ",
+    "BAAI/bge-base-en-v1.5": "Represent this sentence for searching relevant passages: ",
 }
 
 

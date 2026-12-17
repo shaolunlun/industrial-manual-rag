@@ -25,7 +25,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Data rules
 - Public documents only. Corpus: `data/sources.yaml`. Downloads go to `data/raw/` (gitignored) via `uv run python scripts/download_corpus.py`, which verifies against `data/sources.lock.json` (sha256, pages). **Never commit PDFs.**
-- AutomationDirect manuals are copyrighted (free download): local use only, never redistributed.
+- AutomationDirect manuals are copyrighted (free download): local use only, never redistributed. One exception, approved by the owner in Phase 5: the retrieved excerpts may be sent to Groq for evaluation runs. Never upload whole manuals.
 - Gitignored: `.env`, `data/raw/`, `data/processed/`, `data/index/`, `data/cache/`, `notes/`, `.venv/`.
 
 ## Environment

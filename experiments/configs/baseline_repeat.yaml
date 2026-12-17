@@ -1,0 +1,9 @@
+# The baseline again, to measure run-to-run noise.
+name: baseline_repeat
+retriever: dense
+chunk_size: 256
+chunk_overlap: 32
+embedding_model: BAAI/bge-small-en-v1.5
+top_k: 5
+min_score: 0.6
+llm: LLM

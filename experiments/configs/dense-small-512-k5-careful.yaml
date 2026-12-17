@@ -1,0 +1,10 @@
+# dense-small-512-k5 with the second prompt.
+name: dense-small-512-k5-careful
+retriever: dense
+chunk_size: 512
+chunk_overlap: 64
+embedding_model: BAAI/bge-small-en-v1.5
+top_k: 5
+min_score: 0.6
+llm: LLM
+prompt: careful
