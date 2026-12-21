@@ -46,31 +46,42 @@ During an internship I designed a labelling scheme that maps technician videos t
 ## Architecture
 
 ```mermaid
-flowchart LR
-  subgraph build["Built once, offline"]
-    PDF["12 PDFs, 397 pages"] --> ING["ingest.py<br/>PyMuPDF, headers/footers removed,<br/>tables kept as records"]
+flowchart TB
+  subgraph build["1. Built once, offline"]
+    direction LR
+    PDF["12 PDFs<br/>397 pages"] --> ING["ingest.py<br/>PyMuPDF, headers and<br/>footers removed, tables<br/>kept as records"]
     ING --> CH["chunk.py<br/>256-token chunks of whole<br/>sentences, steps, table rows,<br/>with page spans"]
-    CH --> EMB["embed.py<br/>bge-small, FAISS exact search"]
+    CH --> EMB["embed.py<br/>bge-small embeddings,<br/>FAISS exact search"]
   end
 
-  subgraph rag["Question answering: plain Python"]
-    Q["Question"] --> RET["retrieve.py<br/>top 5 chunks by cosine"]
-    RET --> GEN["generate.py<br/>numbered sources to the LLM;<br/>code maps [n] to document + page"]
-    GEN --> REF{"Refuse?<br/>low score, not in sources,<br/>uncited"}
+  subgraph serve["2. Serving"]
+    direction LR
+    UI["Streamlit UI"] -- HTTP --> API["FastAPI<br/>/ask, /check_procedure,<br/>/procedures, /health"]
   end
 
-  subgraph agent["Deviation checker: LangGraph"]
-    D["Described actions"] --> FP["find_procedure<br/>embedding shortlist,<br/>LLM picks one or none"]
-    FP --> AL["align<br/>LLM: which documented steps<br/>each action performs"]
+  subgraph rag["3. Question answering: plain Python"]
+    direction LR
+    Q["Question"] --> RET["retrieve.py<br/>top 5 chunks<br/>by cosine"]
+    RET --> GEN["generate.py<br/>numbered sources to the LLM;<br/>code maps [n] to<br/>document + page"]
+    GEN --> REF{"Refuse?<br/>low score,<br/>not in sources,<br/>uncited"}
+  end
+
+  subgraph agent["4. Deviation checker: LangGraph"]
+    direction LR
+    D["Described<br/>actions"] --> FP["find_procedure<br/>embedding shortlist,<br/>LLM picks one or none"]
+    FP --> AL["align<br/>LLM: which documented<br/>steps each action does"]
     AL --> CL["classify<br/>plain code: skipped,<br/>merged, reordered"]
   end
 
-  EMB --> RET
-  UI["Streamlit UI"] -- HTTP --> API["FastAPI<br/>/ask, /check_procedure,<br/>/procedures, /health"]
-  API --> Q
-  API --> D
-  GEN -.-> LLM[("Ollama on the host GPU<br/>qwen3:8b, or any<br/>OpenAI-compatible endpoint")]
-  AL -.-> LLM
+  LLM[("Ollama on the host GPU: qwen3:8b,<br/>or any OpenAI-compatible endpoint")]
+
+  build ~~~ serve
+  build -- "index" --> rag
+  serve -- "/ask" --> rag
+  rag ~~~ agent
+  serve -- "/check_procedure" --> agent
+  rag -.-> LLM
+  agent -.-> LLM
 ```
 
 Design choices I would defend in an interview (each is explained in the code and was measured where possible):
