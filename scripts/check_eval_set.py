@@ -20,6 +20,7 @@ TYPES = {"fact", "procedure", "list", "multi_part", "troubleshooting", "unanswer
 DEVIATIONS = {"skipped", "merged", "reordered"}
 STATUSES = {"draft", "approved", "rejected"}
 AUTHORS = {"claude", "owner"}
+SPLITS = {"dev", "test"}  # deviation cases; the questions' split is in splits.json
 
 _SAME = str.maketrans({"“": '"', "”": '"', "’": "'", "‘": "'", "–": "-", "—": "-"})
 
@@ -73,6 +74,14 @@ def check_deviations(
             if norm(s["text"]) not in norm(pages.get((p["doc_id"], s["page"]), "")):
                 problems.append(f"{p['id']}: step {s['n']} not on p{s['page']}: {s['text']!r}")
     for c in cases:
+        if c.get("expected_author", c.get("author", "claude")) not in AUTHORS:
+            problems.append(f"{c['id']}: unknown expected_author")
+        if c.get("split") not in SPLITS:
+            problems.append(f"{c['id']}: split must be one of {sorted(SPLITS)}")
+        if c["procedure"] is None:  # no documented procedure: the checker should say so
+            if c["expected"]:
+                problems.append(f"{c['id']}: no procedure, so nothing can be expected")
+            continue
         p = by_id.get(c["procedure"])
         if p is None:
             problems.append(f"{c['id']}: unknown procedure {c['procedure']}")
@@ -101,8 +110,10 @@ def main() -> int:
     print(f"  questions per document: {dict(docs)}")
     print(f"{len(cases)} deviation cases: "
           f"{dict(Counter(e['type'] for c in cases for e in c['expected']))}, "
-          f"{sum(not c['expected'] for c in cases)} without any deviation, "
-          f"status {dict(Counter(c['status'] for c in cases))}")  # fmt: skip
+          f"{sum(not c['expected'] for c in cases)} without any deviation "
+          f"({sum(c['procedure'] is None for c in cases)} with no documented procedure), "
+          f"status {dict(Counter(c['status'] for c in cases))}, "
+          f"split {dict(Counter(c['split'] for c in cases))}")  # fmt: skip
     for p in problems:
         print(f"[PROBLEM] {p}")
     print("OK: no problems" if not problems else f"{len(problems)} problems")

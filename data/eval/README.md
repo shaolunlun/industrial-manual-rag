@@ -25,7 +25,21 @@ Each line in `described` is one action the technician took. Step numbers refer t
 - **merged**: two or more documented steps were done as one action.
 - **reordered**: a step was done at the wrong point. `steps` lists the step that moved; if two neighbouring steps swapped places, either could be the one that moved, so both are listed.
 - Extra actions that the procedure doesn't mention are not deviations.
+- A step done across two actions (lock in one line, tag in the next) is not a deviation. A step
+  counts as done when an action does what it says, even if the description leaves out a detail.
+- For a reorder, a step's position is the first action that does (part of) it.
 - A checklist without a required order (`"ordered": false`) can't have reordered steps.
+- `procedure: null`: the actions belong to no procedure in the library. The checker should say so
+  and flag nothing.
+- `split`: `dev` (d16–d35, drafted for building the Phase 6 agent) or `test` (d01–d15 and the
+  owner's d36–d44, run once at the end).
+- `expected_author: claude` on an owner's case: the owner wrote the actions and a label that is
+  not one of the three types (or used the wrong step number); the label shown was proposed by
+  Claude and accepted by the owner, and `notes` keeps the owner's original label.
+
+Only three types exist. When writing cases, the owner also wanted *incomplete step*, *step split
+into two* and *unclear* (d40, d41, d43). They are kept in `notes`, counted as done here, and named
+as a limit of the scheme.
 
 ## Split
 

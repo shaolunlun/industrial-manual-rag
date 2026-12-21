@@ -1,0 +1,56 @@
+{
+ "method": "agent",
+ "model": "qwen3-8b-rag",
+ "split": "dev",
+ "git_commit": "d3f248e-dirty",
+ "cases": {
+  "with_procedure": 17,
+  "without_procedure": 3
+ },
+ "scores": {
+  "skipped": {
+   "tp": 5,
+   "fp": 3,
+   "fn": 1,
+   "precision": 0.625,
+   "recall": 0.833
+  },
+  "merged": {
+   "tp": 2,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.667,
+   "recall": 0.5
+  },
+  "reordered": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "all": {
+   "tp": 12,
+   "fp": 4,
+   "fn": 3,
+   "precision": 0.75,
+   "recall": 0.8
+  }
+ },
+ "cases_exactly_right": "14 of 17",
+ "false_alarms_on_clean_cases": "0 of 3",
+ "procedure_found": "17 of 17",
+ "said_no_procedure": "1 of 3",
+ "llm_calls_mean": 1.95,
+ "latency_seconds": {
+  "p50": 18.09,
+  "p95": 32.16
+ },
+ "cost": {
+  "prompt_tokens_mean": 734.45,
+  "output_tokens_mean": 228.95,
+  "usd_per_1000_checks": 0.207,
+  "priced_as": "openai/gpt-oss-20b",
+  "actual_spend_usd": 0
+ }
+}

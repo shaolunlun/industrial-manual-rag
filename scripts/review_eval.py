@@ -188,12 +188,19 @@ def review_deviations() -> None:
         st.info("Nothing here.")
         return
     d, key = rows[i], rows[i]["id"]
-    proc = next(p for p in procedures if p["id"] == d["procedure"])
+    proc = next((p for p in procedures if p["id"] == d["procedure"]), None)
     left, right = st.columns([5, 6])
     with left:
-        st.subheader(f"{key} · {d['status']}")
+        st.subheader(f"{key} · {d['status']} · {d['split']}")
         if d["notes"]:
             st.info(d["notes"])
+    if proc is None:
+        with left:
+            st.write("**No documented procedure**: the checker should say it has none.")
+            st.markdown("\n".join(f"- {a}" for a in d["described"]))
+            decide("deviations", rows, i, dict(d), [])
+        return
+    with left:
         st.write(f"**Documented: {proc['title']}**" + ("" if proc["ordered"] else " (any order)"))
         st.markdown("\n".join(f"{s['n']}. {s['text']}" for s in proc["steps"]))
         described = st.text_area(

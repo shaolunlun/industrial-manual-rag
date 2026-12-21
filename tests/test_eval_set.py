@@ -53,7 +53,15 @@ PROC = dict(id="p", doc_id="m", ordered=True,
     [dict(type="skipped", steps=[3]), dict(type="merged", steps=[1]), dict(type="lost", steps=[1])],
 )
 def test_bad_deviations_are_reported(expected):
-    case = dict(id="d1", procedure="p", expected=[expected])
+    case = dict(id="d1", procedure="p", split="dev", expected=[expected])
     assert ces.check_deviations([case], [PROC], PAGES)
-    good = dict(id="d1", procedure="p", expected=[dict(type="merged", steps=[1, 2])])
+    good = dict(id="d1", procedure="p", split="dev", expected=[dict(type="merged", steps=[1, 2])])
     assert ces.check_deviations([good], [PROC], PAGES) == []
+
+
+def test_case_without_a_documented_procedure():
+    none = dict(id="d1", procedure=None, split="dev", expected=[])
+    assert ces.check_deviations([none], [PROC], PAGES) == []
+    flagged = none | dict(expected=[dict(type="skipped", steps=[1])])
+    assert ces.check_deviations([flagged], [PROC], PAGES)
+    assert ces.check_deviations([none | dict(split="train")], [PROC], PAGES)
