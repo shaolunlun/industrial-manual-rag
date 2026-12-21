@@ -26,6 +26,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 ## Data rules
 - Public documents only. Corpus: `data/sources.yaml`. Downloads go to `data/raw/` (gitignored) via `uv run python scripts/download_corpus.py`, which verifies against `data/sources.lock.json` (sha256, pages). **Never commit PDFs.**
 - AutomationDirect manuals are copyrighted (free download): local use only, never redistributed. One exception, approved by the owner in Phase 5: the retrieved excerpts may be sent to Groq for evaluation runs. Never upload whole manuals.
+- Saved answer/judge logs must not keep AutomationDirect text: after any new evaluation run, run `uv run python scripts/redact_results.py` before committing (`tests/test_redact.py` fails otherwise, where the parsed manuals exist). Full logs stay local in `data/cache/results_full/`. The history was rewritten on 2026-12-21 to remove such text (see `experiments/commit_map.md`); backup of the old history: `data/cache/backup/before-redaction-2026-12-21.bundle`. `data/eval/` keeps its short evidence quotes and procedure steps (about 2% of the manuals' words, owner's decision).
 - Gitignored: `.env`, `data/raw/`, `data/processed/`, `data/index/`, `data/cache/`, `notes/`, `.venv/`.
 
 ## Environment
@@ -82,7 +83,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Ablations (Phase 5)
 - Results: `experiments/results/table.md`, rebuilt with `uv run python -m rag.compare table`. Search only: `rag.compare search --show`. Two configs question by question: `rag.compare answers A B [--split test]`.
-- **The test split has been used (2026-12-17, code `e4559e7`, recorded in result files as `8d1ff0d`: see `experiments/commit_map.md`): one run for the baseline, one for the chosen config. Don't run it again, and don't change anything because of individual test questions.**
+- **The test split has been used (2026-12-17, code now `5cf0644`, recorded in result files as `8d1ff0d`: see `experiments/commit_map.md`): one run for the baseline, one for the chosen config. Don't run it again, and don't change anything because of individual test questions.**
 - Search on dev (30 setups, 37 questions): all within a few questions of each other. 128-token chunks are worst; 256 and 512 are equal at equal text; bge-base is no better than bge-small; the reranker helps a little on average and costs 1.2-2.6 s on CPU. Best: hybrid-small-512.
 - Chosen on dev by the rule fixed beforehand (a more complex setup needs at least 4 more correct answers): `dense-small-512-k5`, 27/37 against 20/37, p = 0.09.
 - **On test the gain disappeared: 22/38 against 24/38 for the baseline (4 won, 6 lost, p = 0.75)**, with 4 wrong refusals against 1 and 62% higher cost. Never quote the dev gain without this.
@@ -99,7 +100,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - `rag.agent.check_procedure(described, task="", procedure=None)`: the tool for the API/UI. LangGraph graph: find_procedure (embedding shortlist of 3 from `procedures.jsonl` + LLM picks one or "none") → align (LLM: which steps each action performs) → classify (**plain code**: skipped = no action covers it; merged = one action covers 2+; reordered = outside the longest increasing subsequence of first occurrences) → optional re-check (off by default). Returns deviations with explanations and pages.
 - Run: `uv run python -m rag.deviation <method> [--split dev]`; methods single_prompt, strong_prompt, agent_given(_recheck), agent(_recheck). Results: `experiments/results/deviation/<method>/<split>/`; table section in `table.md`.
 - Deviation cases have a `split`: dev d16–d35 (drafted, approved; 3 with `procedure: null`), test d01–d15 + the owner's d36–d44. `expected_author: claude` = the owner wrote the case but the label is Claude's proposal (owner's label in `notes`). Only 3 types exist; the owner also wanted incomplete / split / unclear (limit of the scheme).
-- **The deviation test split was used once (2026-12-21, code `d42f4a9`, recorded in result files as `0e52c09`: see `experiments/commit_map.md`): all 6 methods. Don't run or tune on it again.**
+- **The deviation test split was used once (2026-12-21, code now `f82397a`, recorded in result files as `0e52c09`: see `experiments/commit_map.md`): all 6 methods. Don't run or tune on it again.**
 - Test (24 cases): one prompt 4/24 exactly right (P 0.18 / R 0.50, false alarms on 7 of 9 clean cases); strong prompt 5/24; agent given the procedure 20/24 (P 0.70 / R 0.80, 1 of 9; +16/−0 vs one prompt, p = 3e-5); agent end to end 19/24 (procedure found 23/24). Unlike Phase 5, the dev gain held on test. The gain comes from code classifying; the stronger prompt with the same rules barely helps.
 - Re-check: dev fixed 2 / broke 3, test 0 / 2: stays off. Two chooser variants (name equipment first; yes/no per candidate) were no better on dev and were dropped.
 - Known weaknesses: over-merging (merged precision 0.33 on test: the aligner gives one action two steps, d12, d13, d07); "no procedure" recognised in only 1 of 3 dev cases (forklift battery → CLICK battery), and test has no such cases; d05 matched to the wrong LOTO procedure. The UI should show which procedure was used and let the user choose it.
@@ -116,7 +117,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Wrap-up (Phase 8)
 - `README.md` is for recruiters: headline numbers come from the **test** split only; dev numbers are labelled as dev. Every number in it was checked against `table.md`, the `summary.json` files or the phase notes. Keep it that way after any change.
-- `tests/test_results.py` rebuilds `table.md` from the saved runs and fails if they differ (run `uv run python -m rag.compare table` after changing a summary), and checks the exact McNemar test. 127 tests in all.
+- `tests/test_results.py` rebuilds `table.md` from the saved runs and fails if they differ (run `uv run python -m rag.compare table` after changing a summary), and checks the exact McNemar test. 129 tests in all.
 - No Makefile (the brief listed one): `make` isn't installed on this Windows setup; the README lists the `uv run` commands instead.
 - Owner questions on test: baseline 1/5, chosen 0/5 (the Phase 5 notes had them swapped; the result files are right).
 - README screenshots: `docs/screenshots/` (ask, check), made by `uv run --with playwright python scripts/screenshot_ui.py` against a running UI (drives the installed Edge; playwright is not a project dependency). They re-run the model, so look at the images before committing. Both examples use the OSHA lockout booklet only (no AutomationDirect text in images).

@@ -41,7 +41,7 @@ During an internship I designed a labelling scheme that maps technician videos t
 12 PDFs, 397 pages, chosen for real step-by-step procedures:
 
 - **6 OSHA booklets** (public domain): lockout/tagout, machine guarding and amputations, job hazard analysis, confined spaces, electrical hazards, a lockout/tagout bulletin.
-- **6 chapters of AutomationDirect manuals**: the CLICK PLC (installation and wiring, maintenance, troubleshooting) and the GS20 AC drive (keypad and quick start, troubleshooting, Safe Torque Off). These are copyrighted free downloads: the repo holds only their URLs and checksums ([`data/sources.yaml`](data/sources.yaml), [`data/sources.lock.json`](data/sources.lock.json)). Their text is never committed or baked into a Docker image.
+- **6 chapters of AutomationDirect manuals**: the CLICK PLC (installation and wiring, maintenance, troubleshooting) and the GS20 AC drive (keypad and quick start, troubleshooting, Safe Torque Off). These are copyrighted free downloads: the repo holds their URLs and checksums ([`data/sources.yaml`](data/sources.yaml), [`data/sources.lock.json`](data/sources.lock.json)), and the evaluation set quotes a sentence or less from them as evidence. In the saved answer and judge logs, their text is replaced by a marker ([`scripts/redact_results.py`](scripts/redact_results.py); a test checks it). No number depends on that text. The manuals' text is never baked into a Docker image.
 
 ## Architecture
 
@@ -149,7 +149,7 @@ Writing the rules into a stronger prompt barely helped (5 vs 4). Moving the rule
 
 ## Failure examples
 
-Real answers from the saved evaluation runs, all with valid citations, which is exactly why citations alone don't prove an answer is right:
+Real answers from the evaluation runs (the published logs have AutomationDirect text removed, so the quotes below are kept short), all with valid citations, which is exactly why citations alone don't prove an answer is right:
 
 - **Contradicts its own source** (q044, dev). *"Can I put two 16-gauge wires in one CLICK terminal?"* The answer: "Yes, you can… Each terminal connection can accept one 16AWG wire or two 18AWG size wires [1]." The cited sentence says no.
 - **Right page, invented steps** (q013, dev). *"What are the steps of a job hazard analysis?"* The manual lists 5 steps. The answer gave 10: three of the manual's, and seven plausible ones that aren't there ("Identify hazards", "Implement hazard controls"), citing the right booklet throughout. Steps 2 and 3 were missing because the chunk that holds them ranked 10th, outside the top 5.
@@ -242,7 +242,7 @@ uv run python -m rag.compare table
 | [`experiments/`](experiments) | every run's config and results; [`table.md`](experiments/results/table.md) is built from them |
 | [`scripts/`](scripts) | corpus download, data checks, judge checks, the evaluation review app, README screenshots (`screenshot_ui.py`) |
 | [`docs/screenshots/`](docs/screenshots) | the two images above |
-| [`tests/`](tests) | 127 tests: parsing, chunking, retrieval, generation, judge scoring, agent, API, UI, results table |
+| [`tests/`](tests) | 129 tests: parsing, chunking, retrieval, generation, judge scoring, agent, API, UI, results table, redaction |
 | `Dockerfile`, `docker-compose.yml` | API image (CPU torch, 2.9 GB) and UI image (0.9 GB) |
 
 Built with Python 3.12, uv, PyMuPDF, sentence-transformers, FAISS, rank-bm25, LangGraph, FastAPI, Streamlit, Docker, Ollama and pytest.
