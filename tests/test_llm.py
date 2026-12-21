@@ -47,6 +47,7 @@ def test_hosted_requests_stop_at_the_daily_limit(hosted):
 
 def test_only_localhost_counts_as_local():
     assert not LLMConfig("http://localhost:11434/v1", "m", "k", "").hosted
+    assert not LLMConfig("http://host.docker.internal:11434/v1", "m", "k", "").hosted  # Docker
     assert LLMConfig("https://localhost.example.com/v1", "m", "k", "").hosted
 
 

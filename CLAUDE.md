@@ -34,10 +34,10 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Hardware: Intel Core Ultra 7 155H, 16 GB RAM, NVIDIA RTX 4050 Laptop GPU with **6 GB VRAM**. Keep the GPU for Ollama; run sentence-transformers on CPU unless measured otherwise.
 - Ollama models: `qwen3:8b` (generator; pass `think: false`) and `granite4.1:8b` (judge; a different model family, to reduce self-preference bias). Both 8B models only partly fit in 6 GB VRAM. Measured with `scripts/smoke_test_llm.py`: 60–70% on GPU, 10–15 output tok/s, ~700–900 prompt tok/s at a 4k–8k context. The two can't share the GPU, so evaluation runs all generation first, then all judging.
 - Ollama's `/v1` endpoint ignores `num_ctx` and loads models with 4096 tokens here, then cuts longer prompts with no error. So the generator is `qwen3-8b-rag` = qwen3:8b + `num_ctx 8192`, built from `ollama/qwen3-8b-rag.Modelfile`. The judge is `granite4.1-8b-judge`, built the same way. `llm.py` raises `PromptTruncated` if it happens anyway. Thinking is turned off with `reasoning_effort: "none"`.
-- Docker is not installed yet (needed in Phase 7).
+- Docker Desktop 29.10 on WSL2 (installed in Phase 7). A shell started before the install doesn't see `docker`: prepend `C:\Program Files\Docker\Docker\resources\bin` to PATH.
 
 ## Repo layout
-`data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate, judge, compare, deviation) · `api/main.py` · `app/streamlit_app.py` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
+`data/` (sources.yaml + lock committed; raw/processed/index/cache gitignored; `eval/` committed) · `src/rag/` (ingest, chunk, embed, retrieve, generate, llm, agent, evaluate, judge, compare, deviation) · `api/main.py` · `app/streamlit_app.py` + `app/app_pages/` · `Dockerfile`, `docker-compose.yml` · `experiments/configs|results/` (every run's config + results, committed) · `scripts/` · `tests/` · `notes/` (gitignored study notes) · `.claude/agents/phase-logger.md`
 
 ## Ingestion facts later phases rely on
 - Run: `uv run python -m rag.ingest` → `uv run python -m rag.chunk` → `uv run python scripts/check_ingestion.py`. Look at chunks with `scripts/show_chunks.py "phrase" --doc <id>`.
@@ -105,6 +105,15 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Known weaknesses: over-merging (merged precision 0.33 on test: the aligner gives one action two steps, d12, d13, d07); "no procedure" recognised in only 1 of 3 dev cases (forklift battery → CLICK battery), and test has no such cases; d05 matched to the wrong LOTO procedure. The UI should show which procedure was used and let the user choose it.
 - Owner's test cases: 8/9 exactly right, but 6 of the 9 are clean; the miss is the ambiguous d42.
 
+## Serving (Phase 7)
+- API: `uv run uvicorn api.main:app --port 8000` (docs at /docs): `GET /health`, `POST /ask`, `GET /procedures`, `POST /check_procedure` (optional `procedure_id` overrides the agent's choice). Serves the Phase 5 default (baseline). Plain `def` endpoints (worker threads); models load once in `lifespan`. LLM failures map to 503 (Ollama down), 429 (Groq daily limit), 500 (prompt cut).
+- UI: `uv run streamlit run app/streamlit_app.py` (API_URL env, default localhost:8000). Talks to the API over HTTP only (`app/api_client.py`), no `rag` imports; pages in `app/app_pages/` (ask, check). Shows which procedure was used and lets the user pick one.
+- Docker: `docker compose up --build` → UI http://localhost:8501, API http://localhost:8000. One Dockerfile, targets `api` (2.89 GB: CPU torch 0.8 GB) and `ui` (0.88 GB). Images hold code + packages + bge-small weights only (`allow_patterns`, offline at runtime); `data/processed`, `data/index`, `data/eval` are mounted **read-only** (AutomationDirect text never in an image); `.env` is not passed in. Ollama stays on the host: `host.docker.internal:11434`.
+- torch: Linux (Docker) takes `torch==2.15.*` from the PyTorch CPU index (`[tool.uv.sources]`), Windows from PyPI; the PyPI Linux build added ~3 GB of CUDA libraries.
+- Bug found in Docker: `LLMConfig.hosted` treated `host.docker.internal` as hosted, so every Ollama call went through the Groq path (daily counter, cache, no retries); it surfaced as a write error on the read-only mount. Fixed + tested.
+- Tests: `tests/test_api.py` (fake retriever/LLM, no Ollama) and `tests/test_ui.py` (Streamlit AppTest with patched `api_client`); 121 tests in all. `.claude/launch.json` has `api`, `ui` and `ui-check` (agent API on 8765) configs.
+- Measured in the container: first `/ask` after a reboot 213 s (Ollama loading the model); `/check_procedure` 18–20 s, 2 LLM calls.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
@@ -113,5 +122,5 @@ This is an interview portfolio project. The owner must be able to explain every 
 - [x] 4. Evaluation harness + baseline (dev split; test still untouched): hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
 - [x] 5. Ablations: 30 search setups, 4 judged local configs, 2 Groq models, final test run. The best dev config did not beat the baseline on test
 - [x] 6. Deviation agent in LangGraph: find procedure, align (LLM), classify (code); 20 new dev cases + 9 owner test cases; one test run: 20/24 vs 4/24 for one prompt
-- [ ] 7. FastAPI (/ask, /check_procedure), Docker, Streamlit UI
+- [x] 7. FastAPI (/ask, /check_procedure, /procedures, /health), Streamlit UI over the API, Docker compose (data mounted read-only, Ollama on the host)
 - [ ] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`

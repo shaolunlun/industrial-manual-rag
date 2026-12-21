@@ -1,0 +1,37 @@
+# docker compose up --build      then open http://localhost:8501 (UI) or http://localhost:8000/docs (API)
+#
+# Needs on the host: Ollama running with the model (see ollama/qwen3-8b-rag.Modelfile), and the data
+# built once: download_corpus.py -> rag.ingest -> rag.chunk -> rag.embed (see README).
+
+services:
+  api:
+    build: {context: ., target: api}
+    image: industrial-rag-api
+    ports: ["8000:8000"]
+    environment:
+      # Ollama on the host. Any other OpenAI-compatible server works by changing these.
+      # .env is not passed in on purpose: it holds the Groq key, which the API doesn't need.
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen3-8b-rag}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-none}
+    volumes:  # read-only: the container can use the manuals' text but not change or keep it
+      - ./data/processed:/app/data/processed:ro
+      - ./data/index:/app/data/index:ro
+      - ./data/eval:/app/data/eval:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]  # Docker Desktop has it already; Linux needs this
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s  # loading the embedding model and index takes a while
+      retries: 3
+
+  ui:
+    build: {context: ., target: ui}
+    image: industrial-rag-ui
+    ports: ["8501:8501"]
+    environment:
+      API_URL: http://api:8000  # the api service, by its name on compose's network
+    depends_on:
+      api: {condition: service_healthy}

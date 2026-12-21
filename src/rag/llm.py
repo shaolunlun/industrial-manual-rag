@@ -69,7 +69,11 @@ class LLMConfig:
 
     @property
     def hosted(self) -> bool:
-        return not re.match(r"https?://(localhost|127\.0\.0\.1)[:/]", self.base_url)
+        """host.docker.internal is this laptop seen from inside a Docker container (Phase 7):
+        without it, the containerised API counted every Ollama call against Groq's daily limit."""
+        return not re.match(
+            r"https?://(localhost|127\.0\.0\.1|host\.docker\.internal)[:/]", self.base_url
+        )
 
 
 @dataclass

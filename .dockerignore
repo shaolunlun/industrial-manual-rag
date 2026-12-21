@@ -1,0 +1,17 @@
+# Only pyproject.toml, uv.lock, README.md, src/, api/ and app/ go into the images.
+# Secrets and the manuals' text must never be copied in.
+.env
+.env.*
+data/
+notes/
+.git/
+.venv/
+.claude/
+experiments/
+tests/
+scripts/
+ollama/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
