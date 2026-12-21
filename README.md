@@ -22,6 +22,14 @@ Everything runs on a laptop (RTX 4050, 6 GB VRAM) with a local model. Actual spe
 
 The most useful result was a negative one: the configuration that won clearly on dev (27 vs 20 of 37 correct) **lost on test** (22 vs 24 of 38). So the app ships the simpler baseline. [Details below.](#the-best-dev-configuration-did-not-hold-on-test)
 
+
+<p align="center">
+  <img src="docs/screenshots/ask.png" width="49%" alt="Ask the manuals: a lockout question answered in four steps, citing the OSHA lockout booklet, page 15, with the cited passage opened below the answer">
+  <img src="docs/screenshots/check.png" width="49%" alt="Check a procedure: five technician actions compared with the OSHA lockout procedure; step 5, releasing stored energy, is flagged as skipped and step 3, isolating the machine, as out of order">
+</p>
+
+*Left: an answer with its citation opened, so the reader can check the claim against the page. Right: a lockout with two planted mistakes (stored energy never released; the switch opened after the lock went on), both flagged, with the procedure found by the checker. Both are from the Docker setup on the local model; the right one took 18.8 s and 2 LLM calls. One run of each, not a benchmark: the checker is exactly right on 19 of 24 test cases, not all.*
+
 ---
 
 ## Why this project
@@ -232,7 +240,8 @@ uv run python -m rag.compare table
 | [`app/`](app) | Streamlit UI; talks to the API over HTTP only |
 | [`data/eval/`](data/eval) | questions, deviation cases, procedure library, dev/test split, and their [format](data/eval/README.md) |
 | [`experiments/`](experiments) | every run's config and results; [`table.md`](experiments/results/table.md) is built from them |
-| [`scripts/`](scripts) | corpus download, data checks, judge checks, the evaluation review app |
+| [`scripts/`](scripts) | corpus download, data checks, judge checks, the evaluation review app, README screenshots (`screenshot_ui.py`) |
+| [`docs/screenshots/`](docs/screenshots) | the two images above |
 | [`tests/`](tests) | 127 tests: parsing, chunking, retrieval, generation, judge scoring, agent, API, UI, results table |
 | `Dockerfile`, `docker-compose.yml` | API image (CPU torch, 2.9 GB) and UI image (0.9 GB) |
 

@@ -119,6 +119,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - `tests/test_results.py` rebuilds `table.md` from the saved runs and fails if they differ (run `uv run python -m rag.compare table` after changing a summary), and checks the exact McNemar test. 127 tests in all.
 - No Makefile (the brief listed one): `make` isn't installed on this Windows setup; the README lists the `uv run` commands instead.
 - Owner questions on test: baseline 1/5, chosen 0/5 (the Phase 5 notes had them swapped; the result files are right).
+- README screenshots: `docs/screenshots/` (ask, check), made by `uv run --with playwright python scripts/screenshot_ui.py` against a running UI (drives the installed Edge; playwright is not a project dependency). They re-run the model, so look at the images before committing. Both examples use the OSHA lockout booklet only (no AutomationDirect text in images).
 - Resume bullets: `notes/resume-bullets.md`. Project pitch + likely questions: `notes/00-project-overview.md`.
 
 ## Phases and status
