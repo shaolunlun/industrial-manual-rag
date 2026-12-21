@@ -9,7 +9,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Working agreement
 - Work **one phase at a time** (phase list below). At the end of each phase:
-  1. make the git commit for the phase;
+  1. make the git commit for the phase. **No `Co-Authored-By: Claude` line or any Claude attribution** in commits or PRs (owner's rule; old commits were rewritten to remove it). Never push: that is the owner's call;
   2. invoke the `phase-logger` subagent with a self-contained brief (what was done, decisions and alternatives, every problem hit including fixes and owner-requested changes, key numbers). It cannot see the chat;
   3. show a 3-line summary of the notes and the file path, then **stop and wait for "next"**.
 - If something is ambiguous, ask; don't guess.
@@ -78,7 +78,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Known judge weaknesses: rejects numbers the answer calculated correctly (q059: 390 VDC); sometimes calls a matching answer a contradiction (q034).
 - Baseline dev: hit@5 0.865, all@5 0.811, MRR 0.748, correct 0.541 (20/37), faithful 0.933, citations 0.867, refused 6/7. With 37 questions, a difference of 2–3 questions between configs is noise: compare question by question (paired), not just the averages.
 - Use `python -u` for long runs. A full dev run takes about 1 hour on this laptop (10 min generating; ~250 judge calls at ~11 s each, estimated); closing the lid pauses it.
-- Deviation baseline (one naive prompt, `uv run python -m rag.deviation`): precision 0.189, recall 0.438, false alarms on 3 of 3 clean cases. Phase 6: add a stronger prompt as a second baseline, and decide first how to avoid tuning on all 15 cases.
+- Deviation baseline (one naive prompt, Phase 4, the 15 cases now in test): precision 0.189, recall 0.438, false alarms on 3 of 3 clean cases. Superseded by the Phase 6 runs below.
 
 ## Ablations (Phase 5)
 - Results: `experiments/results/table.md`, rebuilt with `uv run python -m rag.compare table`. Search only: `rag.compare search --show`. Two configs question by question: `rag.compare answers A B [--split test]`.
@@ -95,6 +95,16 @@ This is an interview portfolio project. The owner must be able to explain every 
 - gpt-oss cites as 【3】; `generate.py` rewrites that to [3].
 - Hosted calls (`llm.py`): replies cached in `data/cache/hosted/`, counted in `data/cache/hosted_requests.json`, stopped at 90 a day. Groq's free limit: 100 requests a day and 8,000 tokens a minute per model.
 
+## Deviation agent (Phase 6)
+- `rag.agent.check_procedure(described, task="", procedure=None)`: the tool for the API/UI. LangGraph graph: find_procedure (embedding shortlist of 3 from `procedures.jsonl` + LLM picks one or "none") → align (LLM: which steps each action performs) → classify (**plain code**: skipped = no action covers it; merged = one action covers 2+; reordered = outside the longest increasing subsequence of first occurrences) → optional re-check (off by default). Returns deviations with explanations and pages.
+- Run: `uv run python -m rag.deviation <method> [--split dev]`; methods single_prompt, strong_prompt, agent_given(_recheck), agent(_recheck). Results: `experiments/results/deviation/<method>/<split>/`; table section in `table.md`.
+- Deviation cases have a `split`: dev d16–d35 (drafted, approved; 3 with `procedure: null`), test d01–d15 + the owner's d36–d44. `expected_author: claude` = the owner wrote the case but the label is Claude's proposal (owner's label in `notes`). Only 3 types exist; the owner also wanted incomplete / split / unclear (limit of the scheme).
+- **The deviation test split was used once (2026-12-21, code `0e52c09` before the rewrite, see `experiments/commit_map.md`): all 6 methods. Don't run or tune on it again.**
+- Test (24 cases): one prompt 4/24 exactly right (P 0.18 / R 0.50, false alarms on 7 of 9 clean cases); strong prompt 5/24; agent given the procedure 20/24 (P 0.70 / R 0.80, 1 of 9; +16/−0 vs one prompt, p = 3e-5); agent end to end 19/24 (procedure found 23/24). Unlike Phase 5, the dev gain held on test. The gain comes from code classifying; the stronger prompt with the same rules barely helps.
+- Re-check: dev fixed 2 / broke 3, test 0 / 2: stays off. Two chooser variants (name equipment first; yes/no per candidate) were no better on dev and were dropped.
+- Known weaknesses: over-merging (merged precision 0.33 on test: the aligner gives one action two steps, d12, d13, d07); "no procedure" recognised in only 1 of 3 dev cases (forklift battery → CLICK battery), and test has no such cases; d05 matched to the wrong LOTO procedure. The UI should show which procedure was used and let the user choose it.
+- Owner's test cases: 8/9 exactly right, but 6 of the 9 are clean; the miss is the ambiguous d42.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
@@ -102,6 +112,6 @@ This is an interview portfolio project. The owner must be able to explain every 
 - [x] 3. Evaluation set: 90 approved questions (75 answerable, 15 unanswerable; 10 written by the owner) + 15 deviation cases
 - [x] 4. Evaluation harness + baseline (dev split; test still untouched): hit@k, MRR, judge faithfulness/correctness (+20 hand-checked verdicts, agreement rate), citation accuracy, refusal accuracy, deviation P/R per type, latency p50/p95, paid-plan cost per query
 - [x] 5. Ablations: 30 search setups, 4 judged local configs, 2 Groq models, final test run. The best dev config did not beat the baseline on test
-- [ ] 6. Deviation agent in LangGraph (tools: retrieve procedure, align steps, classify deviations) + its evaluation
+- [x] 6. Deviation agent in LangGraph: find procedure, align (LLM), classify (code); 20 new dev cases + 9 owner test cases; one test run: 20/24 vs 4/24 for one prompt
 - [ ] 7. FastAPI (/ask, /check_procedure), Docker, Streamlit UI
 - [ ] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`

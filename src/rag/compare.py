@@ -211,6 +211,63 @@ def results_table(split: str) -> list[str]:
     return lines
 
 
+DEVIATION_LABELS = {
+    "single_prompt": "one prompt (Phase 4 baseline)",
+    "strong_prompt": "one prompt, align first + rules",
+    "agent_given": "agent, given the procedure",
+    "agent_given_recheck": "agent, given the procedure, + re-check",
+    "agent": "**agent, end to end (default)**",
+    "agent_recheck": "agent, end to end, + re-check",
+}
+
+
+def deviation_table(split: str) -> list[str]:
+    """Procedure-deviation checkers on the same cases. A case is exactly right when every flag is
+    right and none is missing."""
+    from rag.deviation import METHODS, RESULTS, score  # imports LangGraph: only when needed
+
+    cases = {c["id"]: c for c in read_jsonl(EXPERIMENTS.parent / "data/eval/deviations.jsonl")}
+
+    def exact(method: str) -> dict[str, bool]:
+        out = {}
+        for r in read_jsonl(RESULTS / method / split / "cases.jsonl"):
+            c = cases[r["id"]]
+            if c["procedure"]:
+                s = score([(r["found"], c["expected"], r["procedure"] == c["procedure"])])["all"]
+                out[r["id"]] = s["fp"] == s["fn"] == 0
+        return out
+
+    def pr(x: dict) -> str:
+        return " / ".join("-" if x[k] is None else f"{x[k]:.2f}" for k in ("precision", "recall"))
+
+    done = [m for m in METHODS if (RESULTS / m / split / "summary.json").exists()]
+    if "single_prompt" not in done:
+        return []
+    base = exact("single_prompt")
+    lines = [
+        "| Checker | Exactly right | vs one prompt (won/lost, p) | All flags P / R | Skipped P / R "
+        "| Merged P / R | Reordered P / R | False alarms on clean cases | Procedure found "
+        "| LLM calls | Latency p50 / p95 (s) | USD per 1,000 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for m in done:
+        s = json.loads((RESULTS / m / split / "summary.json").read_text(encoding="utf-8"))
+        mine, sc = exact(m), s["scores"]
+        won, lost, p = mcnemar([mine[i] for i in base], list(base.values()))
+        versus = "" if m == "single_prompt" else f"+{won} / -{lost}, p = {p:.2g}"
+        found = s["procedure_found"] if m in ("agent", "agent_recheck") else "given"
+        if s.get("said_no_procedure"):
+            found += f"; said none {s['said_no_procedure']}"
+        lines.append("| " + " | ".join([
+            DEVIATION_LABELS.get(m, m), f"{sum(mine.values())}/{len(mine)}", versus,
+            pr(sc["all"]), pr(sc["skipped"]), pr(sc["merged"]), pr(sc["reordered"]),
+            s["false_alarms_on_clean_cases"], found, f"{s['llm_calls_mean']:.1f}",
+            f"{s['latency_seconds']['p50']:.1f} / {s['latency_seconds']['p95']:.1f}",
+            f"{s['cost']['usd_per_1000_checks']:.3f}",
+        ]) + " |")  # fmt: skip
+    return lines
+
+
 def write_table() -> None:
     text = [
         "# Results", "",
@@ -226,6 +283,17 @@ def write_table() -> None:
                                  "a little too good")):  # fmt: skip
         if lines := results_table(split):
             text += ["", f"## {title}", "", *lines]
+    text += [
+        "", "## Procedure deviations", "",
+        "*Exactly right*: every flag right and none missing (cases with a documented procedure). "
+        "*P / R*: precision / recall of the flags. Dev (20 cases, drafted) was used to build and "
+        "tune the agent; test (24 cases: the 15 from Phase 3 and 9 written by the owner) was run "
+        "once. Only the end-to-end agent has to find the procedure itself; dev has 3 cases with no "
+        "documented procedure, test has none.",
+    ]  # fmt: skip
+    for split, title in (("test", "Test cases: the final numbers"), ("dev", "Dev cases")):
+        if lines := deviation_table(split):
+            text += ["", f"### {title}", "", *lines]
     path = EXPERIMENTS / "results" / "table.md"
     path.write_text("\n".join(text) + "\n", encoding="utf-8")
     print("\n".join(text))

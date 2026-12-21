@@ -1,0 +1,5 @@
+{
+ "method": "agent_recheck",
+ "model": "qwen3-8b-rag",
+ "split": "test"
+}

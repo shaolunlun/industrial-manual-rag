@@ -1,0 +1,5 @@
+{
+ "method": "agent_given",
+ "model": "qwen3-8b-rag",
+ "split": "test"
+}
