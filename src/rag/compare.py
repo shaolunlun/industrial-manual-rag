@@ -268,7 +268,11 @@ def deviation_table(split: str) -> list[str]:
     return lines
 
 
-def write_table() -> None:
+TABLE = EXPERIMENTS / "results" / "table.md"
+
+
+def table_text() -> str:
+    """The whole results page, rebuilt from the saved summaries (no model is run)."""
     text = [
         "# Results", "",
         "Built from the saved runs by `uv run python -m rag.compare table`. Don't edit by hand.", "",
@@ -294,9 +298,13 @@ def write_table() -> None:
     for split, title in (("test", "Test cases: the final numbers"), ("dev", "Dev cases")):
         if lines := deviation_table(split):
             text += ["", f"### {title}", "", *lines]
-    path = EXPERIMENTS / "results" / "table.md"
-    path.write_text("\n".join(text) + "\n", encoding="utf-8")
-    print("\n".join(text))
+    return "\n".join(text) + "\n"
+
+
+def write_table() -> None:
+    text = table_text()
+    TABLE.write_text(text, encoding="utf-8")
+    print(text, end="")
 
 
 def main() -> None:

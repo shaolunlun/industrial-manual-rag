@@ -114,6 +114,13 @@ This is an interview portfolio project. The owner must be able to explain every 
 - Tests: `tests/test_api.py` (fake retriever/LLM, no Ollama) and `tests/test_ui.py` (Streamlit AppTest with patched `api_client`); 121 tests in all. `.claude/launch.json` has `api`, `ui` and `ui-check` (agent API on 8765) configs.
 - Measured in the container: first `/ask` after a reboot 213 s (Ollama loading the model); `/check_procedure` 18–20 s, 2 LLM calls.
 
+## Wrap-up (Phase 8)
+- `README.md` is for recruiters: headline numbers come from the **test** split only; dev numbers are labelled as dev. Every number in it was checked against `table.md`, the `summary.json` files or the phase notes. Keep it that way after any change.
+- `tests/test_results.py` rebuilds `table.md` from the saved runs and fails if they differ (run `uv run python -m rag.compare table` after changing a summary), and checks the exact McNemar test. 127 tests in all.
+- No Makefile (the brief listed one): `make` isn't installed on this Windows setup; the README lists the `uv run` commands instead.
+- Owner questions on test: baseline 1/5, chosen 0/5 (the Phase 5 notes had them swapped; the result files are right).
+- Resume bullets: `notes/resume-bullets.md`. Project pitch + likely questions: `notes/00-project-overview.md`.
+
 ## Phases and status
 - [x] 0. Setup: git + .gitignore, uv, .env check, hardware check + Ollama models, phase-logger, corpus (12 PDFs, 397 pages)
 - [x] 1. Ingestion: PyMuPDF parsing with page numbers + cleaning, structure-aware chunks at 128/256/512 tokens, 21 tests
@@ -123,4 +130,4 @@ This is an interview portfolio project. The owner must be able to explain every 
 - [x] 5. Ablations: 30 search setups, 4 judged local configs, 2 Groq models, final test run. The best dev config did not beat the baseline on test
 - [x] 6. Deviation agent in LangGraph: find procedure, align (LLM), classify (code); 20 new dev cases + 9 owner test cases; one test run: 20/24 vs 4/24 for one prompt
 - [x] 7. FastAPI (/ask, /check_procedure, /procedures, /health), Streamlit UI over the API, Docker compose (data mounted read-only, Ollama on the host)
-- [ ] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`
+- [x] 8. README for recruiters (architecture, results table, best/worst configs, failures, limitations, how to run), tests, cleanup, 2 resume bullets (real numbers), final `notes/00-project-overview.md`

@@ -5,7 +5,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from rag import llm as module
-from rag.llm import LLM, DailyLimitReached, LLMConfig, count_request, duration
+from rag.llm import LLM, DailyLimitReached, LLMConfig, duration
 
 HEADERS = {"x-ratelimit-remaining-tokens": "8000", "x-ratelimit-reset-tokens": "1s"}
 
