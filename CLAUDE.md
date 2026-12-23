@@ -9,7 +9,7 @@ This is an interview portfolio project. The owner must be able to explain every 
 
 ## Working agreement
 - Work **one phase at a time** (phase list below). At the end of each phase:
-  1. make the git commit for the phase. **No `Co-Authored-By: Claude` line or any Claude attribution** in commits or PRs (owner's rule; old commits were rewritten to remove it). Never push: that is the owner's call;
+  1. make the git commit for the phase. Never push: that is the owner's call;
   2. invoke the `phase-logger` subagent with a self-contained brief (what was done, decisions and alternatives, every problem hit including fixes and owner-requested changes, key numbers). It cannot see the chat;
   3. show a 3-line summary of the notes and the file path, then **stop and wait for "next"**.
 - If something is ambiguous, ask; don't guess.
