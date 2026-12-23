@@ -8,6 +8,8 @@ An assistant for industrial safety procedures and equipment manuals, built to be
 
 Everything runs on a laptop (RTX 4050, 6 GB VRAM) with a local model. Actual spend: $0.
 
+Built with Claude Code as a coding assistant. I set the scope, reviewed the evaluation questions and hand-labelled the judge check.
+
 **Headline results**, on held-out test questions that were run once, after every choice had been made on separate dev questions:
 
 | | Result |
